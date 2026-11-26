@@ -381,6 +381,18 @@
             color: var(--accent-purple);
         }
 
+        .badge-blue {
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            font-size: 12.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--accent-blue-light);
+            color: var(--accent-blue);
+        }
+
         .badge-new {
             background: var(--accent-red);
             color: #ffffff;
@@ -537,6 +549,41 @@
             gap: 9px;
         }
 
+        /* بوكس العد التنازلي ونهاية الشهر */
+        .countdown-alert-box {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.12), rgba(217, 119, 6, 0.12));
+            border: 2px solid var(--accent-red);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .countdown-alert-box .alert-msg {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--accent-red);
+        }
+
+        .countdown-alert-box .alert-pill {
+            background: var(--accent-red);
+            color: #fff;
+            padding: 5px 16px;
+            border-radius: var(--radius-full);
+            font-size: 13.5px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         .status-footer {
             position: fixed;
             bottom: 16px;
@@ -660,23 +707,82 @@
                 <i class="fa-solid fa-bullhorn"></i>
             </div>
             <div>
-                <h2>سجل آخر التحديثات</h2>
-                <p>تحديثات تسليمات نوفمبر، الجمعيات، ومكونات الكراتين</p>
+                <h2>سجل آخر التحديثات والتعليمات</h2>
+                <p>تنبيهات الجودة، الكول لوج، وتسليمات شهر نوفمبر</p>
             </div>
         </div>
         <div class="intro-badges-group">
             <div class="update-date-badge">
                 <i class="fa-regular fa-calendar-check"></i>
-                <span>تاريخ التحديث: 17 / 11 / 2026</span>
+                <span>تحديث اليوم: 26 / 11 / 2026</span>
             </div>
             <div class="program-tag-badge">
-                <i class="fa-solid fa-basket-shopping"></i>
-                <span>فري مارت و كراتين</span>
+                <i class="fa-solid fa-headset"></i>
+                <span>تنبيهات السيستم والجودة</span>
             </div>
         </div>
     </div>
 
     <div class="updates-list">
+
+        <!-- ====== الكارت الجديد: تنبيه الكواليتي وتسجيل الأكشن على السيستم ====== -->
+        <div class="update-card card-urgent" style="border-right: 6px solid var(--accent-red); box-shadow: var(--shadow-md);">
+            <div class="update-header">
+                <div class="update-tags">
+                    <span class="badge-category" style="background: var(--accent-red-light); color: var(--accent-red);">
+                        <i class="fa-solid fa-circle-exclamation"></i> تنبيه كواليتي وعمليات
+                    </span>
+                    <span class="badge-blue">
+                        <i class="fa-solid fa-headset"></i> Call Log & Inquiry
+                    </span>
+                    <span class="badge-new">تنبيه عاجل @all</span>
+                </div>
+                <span class="update-date">
+                    <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 26 / 11 / 2026
+                </span>
+            </div>
+
+            <h3 class="update-title" style="color: var(--accent-red); display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>مساء الخير للجميع 😊 | تنبيه هام جداً بخصوص تسجيل الأكشن والكول لوج 📣📣</span>
+            </h3>
+
+            <!-- المشكلة -->
+            <div class="rule-box rule-warning-red">
+                <p class="rule-text">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>
+                        <b>المشكلة الحالية:</b> للأسف الفترة دي بنقع في نقطة مهمة جداً والناس بتنساها كتير، وده مأثر على أرقامنا بشكل كبير أوي في الكواليتي (Quality) بتاعتنا كلنا..
+                    </span>
+                </p>
+                <div class="warning-highlight" style="font-size: 15.5px; border-top-color: rgba(225, 29, 72, 0.4);">
+                    <i class="fa-solid fa-xmark"></i>
+                    <span>المشكلة هي: <b>عدم تسجيل الأكشن على السيستم</b> سواء (Call log & Inquiry) أو تسجيله بشكل خاطئ بدون أي أسباب!</span>
+                </div>
+            </div>
+
+            <!-- المطلوب من الجميع -->
+            <div class="rule-box rule-group-1" style="background: var(--primary-light); border-color: var(--primary);">
+                <p class="rule-text" style="color: var(--primary); font-size: 16.5px;">
+                    <i class="fa-solid fa-circle-check" style="color: var(--primary); font-size: 19px;"></i>
+                    <span>
+                        <b>المطلوب والواجب تنفيذه:</b> محتاجين نركز الفترة دي جداً جداً جداً في <u>تسجيل كل حاجة على السيستم قبل ما نقفل المكالمة مع العملاء</u> بعد إذنكم.
+                    </span>
+                </p>
+            </div>
+
+            <!-- شريط التنبيه الأخير وتقفيل الشهر -->
+            <div class="countdown-alert-box">
+                <div class="alert-msg">
+                    <i class="fa-solid fa-hand"></i>
+                    <span>@all 🛑 ياريت كلنا نركز الفترة اللي جاية علشان نحافظ على أرقامنا وكفاءتنا!</span>
+                </div>
+                <div class="alert-pill">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <span>فاضل 5 أيام ونقفل الشهر</span>
+                </div>
+            </div>
+        </div>
 
         <!-- ====== الكارت الأول: تغييرات تسليمات نوفمبر ====== -->
         <div class="update-card card-urgent">
