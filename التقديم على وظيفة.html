@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="photo (3).jpg">
+    <title>التقديم على وظيفة | بنك الطعام المصري</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #047857;
+            --primary-hover: #065f46;
+            --primary-light: #ecfdf5;
+            --primary-glow: rgba(4, 120, 87, 0.2);
+            --accent-blue: #0284c7;
+            --accent-blue-light: #e0f2fe;
+
+            --bg-base: #f8fafc;
+            --bg-glass: rgba(255, 255, 255, 0.92);
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-subtle: rgba(226, 232, 240, 0.95);
+
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-full: 9999px;
+        }
+
+        body.dark-mode {
+            --primary: #10b981;
+            --primary-hover: #34d399;
+            --primary-light: #064e3b;
+            --primary-glow: rgba(16, 185, 129, 0.35);
+            --accent-blue: #38bdf8;
+            --accent-blue-light: rgba(56, 189, 248, 0.15);
+
+            --bg-base: #090d16;
+            --bg-glass: rgba(15, 23, 42, 0.92);
+            --bg-card: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(51, 65, 85, 0.7);
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 12px 25px rgba(0, 0, 0, 0.55);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease, transform 0.25s ease;
+        }
+
+        body {
+            position: relative;
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(at 10% 10%, var(--primary-glow) 0px, transparent 40%),
+                radial-gradient(at 90% 90%, rgba(2, 132, 199, 0.08) 0px, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            background-image: url('لوجو بنك الطعام.png');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: min(580px, 85vw);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body.dark-mode::before {
+            opacity: 0.10;
+            filter: brightness(1.2);
+        }
+
+        header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 2px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 14px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .system-logo {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid var(--primary);
+            background: #fff;
+            padding: 2px;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .brand-text p {
+            margin: 2px 0 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle-btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 9px 18px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 13px;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hr-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .hr-icon-circle {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 18px;
+            border-radius: 22px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .hr-card h2 {
+            margin: 0 0 12px;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .hr-lead {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 24px;
+        }
+
+        .hr-email-banner {
+            background: var(--bg-card);
+            border: 2px dashed var(--primary);
+            border-radius: var(--radius-md);
+            padding: 18px 24px;
+            margin: 0 auto 24px;
+            max-width: 460px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hr-email-label {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .hr-email-address {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary);
+            direction: ltr;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            user-select: all;
+        }
+
+        .hr-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary-hr {
+            background: var(--primary);
+            color: #ffffff;
+            border: 2px solid var(--primary);
+            padding: 12px 26px;
+            border-radius: var(--radius-full);
+            font-size: 15px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 16px var(--primary-glow);
+        }
+
+        .btn-primary-hr:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-hr {
+            background: var(--bg-card);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            font-size: 15px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline-hr:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .hr-tips {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            text-align: right;
+        }
+
+        .hr-tips h3 {
+            margin: 0 0 12px;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hr-tips ul {
+            margin: 0;
+            padding-right: 20px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .hr-tips li {
+            margin-bottom: 8px;
+        }
+
+        .hr-tips li:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; }
+            .brand { flex-direction: column; }
+            .hr-card { padding: 26px 18px; }
+            .hr-email-address { font-size: 18px; }
+        }
+    </style>
+</head>
+<body id="pageBody">
+
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <img src="photo.jpg" alt="EFB Logo" class="system-logo" onerror="this.src='photo (3).jpg'">
+            <div class="brand-text">
+                <h1>بنك الطعام المصري | EGYPTIAN FOOD BANK</h1>
+                <p>بوابة الدعم الموحدة وإدارة طلبات المستحقين والعمليات</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="javascript:history.back()" class="theme-toggle-btn">
+                <i class="fa-solid fa-arrow-right" style="color: var(--primary);"></i>
+                <span>العودة للبوابة</span>
+            </a>
+            <button class="theme-toggle-btn" id="themeBtn" onclick="toggleAppTheme()">
+                <span id="themeIcon"><i class="fa-solid fa-moon"></i></span>
+                <span id="themeText">الوضع الليلي</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="hr-card">
+        <div class="hr-icon-circle">
+            <i class="fa-solid fa-briefcase"></i>
+        </div>
+
+        <h2>الاستفسار والتقديم على وظيفة في بنك الطعام المصري</h2>
+        <p class="hr-lead">
+            يسعدنا اهتمامكم بالانضمام إلى فريق عمل بنك الطعام المصري. للتقديم على الفرص الوظيفية المتاحة، يُرجى إرسال السيرة الذاتية (<strong>CV</strong>) الخاصة بكم إلى البريد الإلكتروني الرسمي لإدارة الموارد البشرية.
+        </p>
+
+        <div class="hr-email-banner">
+            <div class="hr-email-label">البريد الإلكتروني للتوظيف (HR)</div>
+            <div class="hr-email-address" id="hrEmail">hr.rec@efb.eg</div>
+        </div>
+
+        <div class="hr-actions">
+            <a href="mailto:hr.rec@efb.eg?subject=التقديم على وظيفة - السيرة الذاتية (CV)" class="btn-primary-hr">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>إرسال السيرة الذاتية الآن</span>
+            </a>
+            <button class="btn-outline-hr" onclick="copyEmail(this)">
+                <i class="fa-regular fa-copy"></i>
+                <span>نسخ البريد الإلكتروني</span>
+            </button>
+        </div>
+
+        <div class="hr-tips">
+            <h3><i class="fa-solid fa-circle-info"></i> إرشادات مهمة عند إرسال السيرة الذاتية:</h3>
+            <ul>
+                <li>كتابة <strong>المسمى الوظيفي المطلوب</strong> بوضوح في خانة عنوان الرسالة (Subject).</li>
+                <li>إرفاق السيرة الذاتية (<strong>CV</strong>) محدثة وبصيغة <strong>PDF</strong> لسهولة المراجعة.</li>
+                <li>التأكد من كتابة رقم الهاتف الصحيح وبيانات التواصل داخل السيرة الذاتية.</li>
+                <li>سيتم مراجعة الطلبات من قِبل فريق الموارد البشرية والتواصل مع المرشحين المناسبين عند توفر شواغر مطابقة.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAppTheme() {
+        const body = document.getElementById('pageBody');
+        const icon = document.getElementById('themeIcon');
+        const text = document.getElementById('themeText');
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+        icon.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        text.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    function copyEmail(btn) {
+        navigator.clipboard.writeText('hr.rec@efb.eg');
+        const span = btn.querySelector('span');
+        const oldText = span.textContent;
+        span.textContent = 'تم نسخ البريد بنجاح ✓';
+        setTimeout(() => { span.textContent = oldText; }, 2000);
+    }
+</script>
+
+</body>
+</html>
