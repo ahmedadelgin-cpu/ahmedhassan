@@ -334,11 +334,108 @@
             margin-bottom: 0;
         }
 
+        /* صندوق إجراءات السيستم */
+        .system-action-box {
+            margin-top: 22px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--accent-blue);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            text-align: right;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .system-header {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--accent-blue);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .system-facts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .fact-card {
+            background: var(--accent-blue-light);
+            border: 1px solid rgba(2, 132, 199, 0.25);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fact-card i {
+            font-size: 20px;
+            color: var(--accent-blue);
+            flex-shrink: 0;
+        }
+
+        .fact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 13.5px;
+        }
+
+        .fact-info b {
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .fact-info span {
+            font-weight: 800;
+        }
+
+        .path-breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            direction: ltr;
+            justify-content: flex-end;
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 14px;
+        }
+
+        .path-node {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .path-node.highlight {
+            background: var(--accent-blue-light);
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            font-weight: 800;
+        }
+
+        .path-arrow {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
         @media (max-width: 768px) {
             .header-content { flex-direction: column; text-align: center; }
             .brand { flex-direction: column; }
             .hr-card { padding: 26px 18px; }
             .hr-email-address { font-size: 18px; }
+            .system-facts-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -397,11 +494,56 @@
         <div class="hr-tips">
             <h3><i class="fa-solid fa-circle-info"></i> إرشادات مهمة عند إرسال السيرة الذاتية:</h3>
             <ul>
-               
                 <li>إرفاق السيرة الذاتية (<strong>CV</strong>) محدثة وبصيغة <strong>PDF</strong> لسهولة المراجعة.</li>
                 <li>التأكد من كتابة رقم الهاتف الصحيح وبيانات التواصل داخل السيرة الذاتية.</li>
-                <li>بمجرد توافر الفرص المناسبة، سيتم التواصل معكم من قِبل القسم المختص</li>
+                <li>بمجرد توافر الفرص المناسبة، سيتم التواصل معكم من قِبل القسم المختص.</li>
             </ul>
+        </div>
+
+        <!-- صندوق إجراءات السيستم -->
+        <div class="system-action-box">
+            <div class="system-header">
+                <i class="fa-solid fa-gears"></i> إجراءات تسجيل الطلب بالنظام (Action System):
+            </div>
+
+            <div class="system-facts-grid">
+                <div class="fact-card">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <div class="fact-info">
+                        <b>تصنيف Call Logs:</b>
+                        <span style="color:var(--accent-blue);">Inquiry / استفسار</span>
+                    </div>
+                </div>
+
+                <div class="fact-card">
+                    <i class="fa-solid fa-list-check"></i>
+                    <div class="fact-info">
+                        <b>نوع الإجراء:</b>
+                        <span style="color:var(--accent-blue);">أخرى</span>
+                    </div>
+                </div>
+
+                <div class="fact-card" style="grid-column: 1 / -1;">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <div class="fact-info">
+                        <b>تفاصيل الإجراء:</b>
+                        <span style="color:var(--accent-blue);">استفسار عن فرصة عمل وتم توضيح الرابط</span>
+                    </div>
+                </div>
+            </div>
+
+            <p style="font-size: 13px; font-weight: bold; margin-bottom: 8px; color: var(--text-muted);">
+                مسار السيستم (Breadcrumb Path):
+            </p>
+            <div class="path-breadcrumb">
+                <span class="path-node">CaLL Actions</span>
+                <span class="path-arrow">➔</span>
+                <span class="path-node">Inquiry CALLs</span>
+                <span class="path-arrow">➔</span>
+                <span class="path-node highlight">add Inquiry</span>
+                <span class="path-arrow">➔</span>
+                <span class="path-node highlight" style="direction: rtl;">أخرى</span>
+            </div>
         </div>
     </div>
 </div>
