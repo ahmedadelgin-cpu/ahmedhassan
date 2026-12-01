@@ -145,7 +145,7 @@
             font-size: 14px;
         }
 
-        /* شريط المتطلبات الـ 4 الأساسية */
+        /* شريط المتطلبات الـ 5 الأساسية */
         .essentials-banner {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -168,7 +168,7 @@
 
         .essentials-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
             gap: 12px;
         }
 
@@ -191,7 +191,7 @@
             margin-bottom: 30px;
         }
 
-        .search-box i {
+        .search-box .search-icon {
             position: absolute;
             right: 20px;
             top: 50%;
@@ -199,12 +199,30 @@
             color: var(--text-muted);
         }
 
+        .clear-search {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+            display: none;
+            padding: 4px 8px;
+        }
+
+        .clear-search:hover {
+            color: var(--primary-red);
+        }
+
         .search-input {
             width: 100%;
             background: var(--bg-card);
             border: 2px solid var(--border-color);
             border-radius: 14px;
-            padding: 14px 50px 14px 20px;
+            padding: 14px 50px 14px 45px;
             font-size: 14.5px;
             font-family: inherit;
             color: var(--text-main);
@@ -214,6 +232,19 @@
 
         .search-input:focus {
             border-color: var(--primary-red);
+        }
+
+        /* رسالة عدم وجود نتائج */
+        .no-results {
+            display: none;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 35px 20px;
+            color: var(--text-muted);
+            font-weight: bold;
+            margin-bottom: 25px;
         }
 
         /* شبكة بطاقات الشكاوى */
@@ -289,6 +320,13 @@
             font-size: 16px;
         }
 
+        .templates-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+
         /* صندوق صيغة الشكوى والنسخ */
         .template-box {
             background: var(--item-bg);
@@ -296,7 +334,6 @@
             border-radius: 10px;
             padding: 14px;
             position: relative;
-            margin-top: auto;
         }
 
         .template-header {
@@ -446,23 +483,31 @@
         <p>الضوابط الرسمية وصيغ كتابة الشكاوى المعتمدة على السيستم لضمان قبولها وسرعة معالجتها</p>
     </header>
 
-    <!-- شريط البيانات الأساسية الأربعة -->
+    <!-- شريط البيانات الأساسية الخمسة -->
     <div class="essentials-banner">
         <div class="essentials-title">
-            <i class="fa-solid fa-circle-exclamation"></i> 4 بيانات أساسية وإلزامية لرفع أي شكوى على السيستم:
+            <i class="fa-solid fa-circle-exclamation"></i> 5 بيانات أساسية وإلزامية لرفع أي شكوى على السيستم:
         </div>
         <div class="essentials-grid">
             <div class="essential-chip"><i class="fa-solid fa-folder-tree"></i> 1. اسم المشروع</div>
             <div class="essential-chip"><i class="fa-solid fa-user"></i> 2. اسم الحالة الرباعي</div>
-            <div class="essential-chip"><i class="fa-solid fa-calendar-xmark"></i> 3. مدة الانقطاع</div>
-            <div class="essential-chip"><i class="fa-solid fa-file-lines"></i> 4. تفاصيل الشكوى الوافية</div>
+            <div class="essential-chip"><i class="fa-solid fa-hashtag"></i> 3. كود الحالة</div>
+            <div class="essential-chip"><i class="fa-solid fa-calendar-xmark"></i> 4. مدة الانقطاع</div>
+            <div class="essential-chip"><i class="fa-solid fa-file-lines"></i> 5. تفاصيل الشكوى الوافية</div>
         </div>
     </div>
 
     <!-- شريط البحث السريع -->
     <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث في أنواع الشكاوى وصيغها (ميثاق شرف، انقطاع، جودة، نقص، OTP، Bless، سودانية، رد الشكوى، متابعة)..." onkeyup="filterComplaints()">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث في أنواع الشكاوى وصيغها (ميثاق شرف، انقطاع، جودة، نقص، OTP، Bless، سودانية، رد الشكوى، متابعة)..." onkeyup="filterComplaints()">
+        <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()" title="مسح البحث">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div id="noResults" class="no-results">
+        <i class="fa-solid fa-circle-info"></i> لا توجد نتائج مطابقة لبحثك.. جرب كلمة مفتاحية أخرى.
     </div>
 
     <!-- شبكة بطاقات الشكاوى -->
@@ -480,14 +525,16 @@
                     <li>سوء سلوك مسؤولي الجمعية في التعامل مع الحالات المستحقة.</li>
                     <li>إجبار الحالة على أعمال نظافة أو تنزيل وتحميل كراتين مقابل الصرف.</li>
                 </ul>
-                <div class="template-box">
-                    <div class="template-header">
-                        <span>📋 صيغة كتابة الشكوى:</span>
-                        <button class="btn-copy-template" onclick="copyTemplate(this)">
-                            <i class="fa-regular fa-copy"></i> نسخ الصيغة
-                        </button>
+                <div class="templates-stack">
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة كتابة الشكوى:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشتكي من [تفاصيل الشكوى] - الحالة تستلم [شهري / موسمي] - محافظة [المحافظة] - كود الحالة [الكود]</p>
                     </div>
-                    <p class="template-text">الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشتكي من [      ) الحالة تستلم [شهري / موسمي]محافظة [    ] كود الحالة (   )</p>
                 </div>
             </div>
         </div>
@@ -505,14 +552,16 @@
                 <div class="danger-badge">
                     <i class="fa-solid fa-triangle-exclamation"></i> تنبيه: 12 شهر أو أكثر لا تسجل شكوى (يتم تقديم طلب جديد).
                 </div>
-                <div class="template-box">
-                    <div class="template-header">
-                        <span>📋 صيغة كتابة الشكوى:</span>
-                        <button class="btn-copy-template" onclick="copyTemplate(this)">
-                            <i class="fa-regular fa-copy"></i> نسخ الصيغة
-                        </button>
+                <div class="templates-stack">
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة كتابة الشكوى:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشكو من انقطاع الكرتونة من شهر [..] إلى شهر [..] - الحالة تستلم [شهري / موسمي] - محافظة [المحافظة] - كود الحالة [الكود]</p>
                     </div>
-                    <p class="template-text">الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشكو من انقطاع الكرتونة من شهر [ ] إلى شهر [ ]الحالة تستلم [شهري / موسمي]محافظة [ ]كود الحالة( ) </p>
                 </div>
             </div>
         </div>
@@ -528,16 +577,26 @@
                     <li><b>سوء الجودة:</b> وصف حالة الصنف التالف بدقة (سوس، انتهاء صلاحية، كسر).</li>
                     <li><b>نقص المكونات:</b> مراجعة الأصناف بالكامل مع الحالة ومعرفة الصنف الناقص بالتفصيل.</li>
                 </ul>
-                <div class="template-box">
-                    <div class="template-header">
-                        <span>📋 صيغة شكوى نقص المكونات:</span>
-                        <button class="btn-copy-template" onclick="copyTemplate(this)">
-                            <i class="fa-regular fa-copy"></i> نسخ الصيغة
-                        </button>
+                <div class="templates-stack">
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة شكوى نقص المكونات:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشتكي من نقص المكونات.. المستلم هو [المستلم] والناقص هو [ذكر الأصناف الناقصة] - الحالة تستلم [شهري / موسمي] - محافظة [المحافظة] - كود الحالة [الكود]</p>
                     </div>
-                    <p class="template-text"> الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشتكي من نقص المكونات.. المستلم هو [..] والناقص هو [ذكر الأصناف الناقصة] الحالة تستلم [شهري / موسمي]محافظة [ ]كود الحالة ()  </p>
-                    <br>
-                    <p class="template-text"> الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشتكي من جودة المنتجات المستلمة هى [ ] الحالة تستلم [شهري / موسمي]محافظة [ ]كودالحالة ()   </p>             
+
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة شكوى جودة المنتجات:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشتكي من جودة المنتجات المستلمة وهي [وصف التلف] - الحالة تستلم [شهري / موسمي] - محافظة [المحافظة] - كود الحالة [الكود]</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -554,14 +613,16 @@
                     <li><b>شرط التأكد:</b> الحالة تستلم (شهري دائم) وليس منحة مؤقتة.</li>
                     <li><span style="color:var(--primary-red); font-weight:bold;">❌ لا يتم تسجيل شكوى للمنح المؤقتة كالفلسطينية.</span></li>
                 </ul>
-                <div class="template-box">
-                    <div class="template-header">
-                        <span>📋 صيغة كتابة الشكوى:</span>
-                        <button class="btn-copy-template" onclick="copyTemplate(this)">
-                            <i class="fa-regular fa-copy"></i> نسخ الصيغة
-                        </button>
+                <div class="templates-stack">
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة كتابة الشكوى:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">الحالة [اسم الحالة] تشكو عدم إرسال كود القسائم الشرائية على الرقم المسجل من شهر [..] إلى شهر [..].. الحالة تتبع مشروع [اسم المشروع] بنظام شهري دائم - كود الحالة [الكود]</p>
                     </div>
-                    <p class="template-text">الحالة [اسم الحالة] تشكو عدم إرسال كود القسائم الشرائية على الرقم المسجل من شهر [..] إلى شهر [..].. الحالة تتبع مشروع [اسم المشروع] بنظام شهري دائم.</p>
                 </div>
             </div>
         </div>
@@ -578,14 +639,16 @@
                     <li>تسجيل الشكوى كـ (تأخير جمعية في التسليمات).</li>
                     <li><b style="color:var(--warning-orange);">شرط أساسي إلزامي:</b> كتابة اسم المشروع <b>Bless</b>.</li>
                 </ul>
-                <div class="template-box">
-                    <div class="template-header">
-                        <span>📋 صيغة كتابة الشكوى:</span>
-                        <button class="btn-copy-template" onclick="copyTemplate(this)">
-                            <i class="fa-regular fa-copy"></i> نسخ الصيغة
-                        </button>
+                <div class="templates-stack">
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة كتابة الشكوى:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">الحالة [اسم الحالة] تشكو من تأخير الجمعية في التسليمات وعدم الرد من قبل المشرف.. اسم المشروع Bless - كود الحالة [الكود]</p>
                     </div>
-                    <p class="template-text">الحالة [اسم الحالة] تشكو من تأخير الجمعية في التسليمات وعدم الرد من قبل المشرف.. اسم المشروع ...كود الحالة () Bless. </p>
                 </div>
             </div>
         </div>
@@ -600,14 +663,16 @@
                 <ul class="rules-list">
                     <li><b>الحالات السودانية:</b> عند رفض الجمعيات المعتمدة (الكمال، المرأة السودانية، إسناد) تلقي الطلب 👈 يتم فوراً تقديم <b>شكوى تجاوزات جمعية</b>.</li>
                 </ul>
-                <div class="template-box">
-                    <div class="template-header">
-                        <span>📋 صيغة شكوى تجاوزات جمعية:</span>
-                        <button class="btn-copy-template" onclick="copyTemplate(this)">
-                            <i class="fa-regular fa-copy"></i> نسخ الصيغة
-                        </button>
+                <div class="templates-stack">
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة شكوى تجاوزات جمعية:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">الحالة [اسم الحالة] (حالة سودانية) تشكو من رفض جمعية [اسم الجمعية] تلقي واستلام أوراق الطلب.. تم توجيه الحالة ورفضت الجمعية الاستلام - محافظة [المحافظة]</p>
                     </div>
-                    <p class="template-text">الحالة [اسم الحالة] (حالة سودانية) تشكو من رفض جمعية [اسم الجمعية] تلقي واستلام أوراق الطلب.. تم توجيه الحالة ورفضت الجمعية الاستلام.</p>
                 </div>
             </div>
         </div>
@@ -624,14 +689,26 @@
                     <li><b>متابعة شكوى قائمة:</b> عند اتصال العميل لمتابعة شكوى لم يتم الرد عليها حتى الآن 👈 يتم اختيار الأكشن <b>متابعة شكوى</b>.</li>
                     <li><b>Call Logs الإلزامية:</b> يتم اختيار <b>شكوى</b> و <b>متابعة شكوى</b> في سجل المكالمات.</li>
                 </ul>
-                <div class="template-box">
-                    <div class="template-header">
-                        <span>📋 صيغة توضيح الرد / المتابعة:</span>
-                        <button class="btn-copy-template" onclick="copyTemplate(this)">
-                            <i class="fa-regular fa-copy"></i> نسخ الصيغة
-                        </button>
+                <div class="templates-stack">
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة توضيح الرد:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">تم توضيح رد الشكوى للعميل الخاص بـ [موضوع الشكوى] رقم [رقم الشكوى].</p>
                     </div>
-                    <p class="template-text">تم توضيح رد الشكوى للعميل الخاص بـ [موضوع الشكوى].. أو (العميل يستفسر عن متابعة الشكوى رقم [..] ولم يتم الرد عليها حتى الآن وتطلب المتابعة).</p>
+
+                    <div class="template-box">
+                        <div class="template-header">
+                            <span>📋 صيغة متابعة شكوى قائمة:</span>
+                            <button class="btn-copy-template" onclick="copyTemplate(this)">
+                                <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                            </button>
+                        </div>
+                        <p class="template-text">العميل يستفسر عن متابعة الشكوى رقم [رقم الشكوى] ولم يتم الرد عليها حتى الآن وتطلب المتابعة.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -665,32 +742,68 @@
 </div>
 
 <script>
-    // وظيفة نسخ نص القالب
+    // وظيفة نسخ نص القالب مع دعم احتياطي للمتصفحات المحلية
     function copyTemplate(button) {
         const templateText = button.closest('.template-box').querySelector('.template-text').innerText.trim();
-        navigator.clipboard.writeText(templateText).then(() => {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').innerText = `تم نسخ قالب الشكوى بنجاح`;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2200);
-        });
+        
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(templateText).then(() => showCopyToast());
+        } else {
+            const textArea = document.createElement("textarea");
+            textArea.value = templateText;
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showCopyToast();
+            } catch (err) {
+                console.error('فشل النسخ', err);
+            }
+            document.body.removeChild(textArea);
+        }
+    }
+
+    function showCopyToast() {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').innerText = 'تم نسخ قالب الشكوى بنجاح!';
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2200);
     }
 
     // تصفية الشكاوى بالبحث الحي
     function filterComplaints() {
-        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const input = document.getElementById('searchInput');
+        const query = input.value.toLowerCase().trim();
+        const clearBtn = document.getElementById('clearSearchBtn');
         const cards = document.querySelectorAll('.complaint-card');
+        const noResults = document.getElementById('noResults');
+        let visibleCount = 0;
+
+        clearBtn.style.display = query.length > 0 ? 'block' : 'none';
 
         cards.forEach(card => {
             const text = card.textContent.toLowerCase();
             if (text.includes(query)) {
                 card.style.display = 'flex';
+                visibleCount++;
             } else {
                 card.style.display = 'none';
             }
         });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function clearSearch() {
+        const input = document.getElementById('searchInput');
+        input.value = '';
+        filterComplaints();
+        input.focus();
     }
 
     // إدارة الوضع الليلي/النهاري
