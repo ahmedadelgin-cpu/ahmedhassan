@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/jpeg" href="photo (3).jpg">
-    <title>الحالات الموسمية | بنك الطعام المصري</title>
+    <title>تعليمات عدم استلام الدعم | بنك الطعام المصري</title>
 
     <!-- أيقونات FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,6 +18,8 @@
             --primary-red-light: #ffebee;
             --accent-blue: #0984e3;
             --accent-blue-light: #e1f5fe;
+            --accent-purple: #6c5ce7;
+            --accent-purple-light: #f3f0ff;
             --warning-orange: #f39c12;
             --warning-orange-light: #fff8e1;
             
@@ -39,6 +41,8 @@
             --primary-red-light: rgba(255, 82, 82, 0.15);
             --accent-blue: #40c4ff;
             --accent-blue-light: rgba(9, 132, 227, 0.15);
+            --accent-purple: #a29bfe;
+            --accent-purple-light: rgba(108, 92, 231, 0.15);
             --warning-orange: #ffb74d;
             --warning-orange-light: rgba(255, 183, 77, 0.15);
             
@@ -109,7 +113,7 @@
         }
 
         .container {
-            max-width: 950px;
+            max-width: 1080px;
             margin: 30px auto 80px;
             padding: 0 20px;
         }
@@ -119,8 +123,8 @@
             text-align: center;
             background: var(--bg-card);
             border-radius: 16px;
-            padding: 30px 20px;
-            margin-bottom: 25px;
+            padding: 26px 20px;
+            margin-bottom: 22px;
             border-bottom: 4px solid var(--warning-orange);
             box-shadow: var(--card-shadow);
         }
@@ -128,7 +132,7 @@
         .page-header h1 {
             margin: 0 0 8px;
             color: var(--warning-orange);
-            font-size: 26px;
+            font-size: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -141,10 +145,73 @@
             font-size: 14.5px;
         }
 
-        /* شبكة مقارنة الحالات الموسمية */
+        /* بانر التعليمات العاجلة */
+        .alert-banner {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.12), rgba(214, 48, 49, 0.10));
+            border: 2px dashed var(--warning-orange);
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .alert-banner i {
+            font-size: 32px;
+            color: var(--warning-orange);
+            flex-shrink: 0;
+        }
+
+        .alert-banner-text h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .alert-banner-text p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* صندوق البحث السريع */
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 13px 50px 13px 20px;
+            font-size: 14.5px;
+            font-family: inherit;
+            color: var(--text-main);
+            outline: none;
+            box-shadow: var(--card-shadow);
+        }
+
+        .search-input:focus {
+            border-color: var(--warning-orange);
+        }
+
+        /* شبكة بطاقات التعليمات */
         .scenarios-container {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 18px;
             margin-bottom: 30px;
         }
@@ -153,7 +220,7 @@
             background: var(--bg-card);
             border: 1.5px solid var(--border-color);
             border-radius: 16px;
-            padding: 24px;
+            padding: 22px;
             box-shadow: var(--card-shadow);
             display: flex;
             flex-direction: column;
@@ -167,13 +234,10 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
         }
 
-        .card-more-year {
-            border-top: 5px solid var(--primary);
-        }
-
-        .card-less-year {
-            border-top: 5px solid var(--primary-red);
-        }
+        .card-seasonal-a { border-top: 5px solid var(--warning-orange); }
+        .card-seasonal-b { border-top: 5px solid var(--accent-purple); }
+        .card-monthly { border-top: 5px solid var(--primary-red); }
+        .card-more-year { border-top: 5px solid var(--primary); }
 
         .condition-header {
             display: flex;
@@ -192,12 +256,14 @@
             flex-shrink: 0;
         }
 
-        .icon-green { background: var(--primary-light); color: var(--primary); }
+        .icon-orange { background: var(--warning-orange-light); color: var(--warning-orange); }
+        .icon-purple { background: var(--accent-purple-light); color: var(--accent-purple); }
         .icon-red { background: var(--primary-red-light); color: var(--primary-red); }
+        .icon-green { background: var(--primary-light); color: var(--primary); }
 
         .condition-title h3 {
             margin: 0 0 4px;
-            font-size: 17px;
+            font-size: 16.5px;
             color: var(--text-main);
         }
 
@@ -208,35 +274,39 @@
         }
 
         .condition-desc {
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.7;
             color: var(--text-main);
             margin: 0;
         }
 
-        /* صندوق الأكشن الناتج */
+        .template-box {
+            background: var(--item-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 12.8px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        /* صندوق الإجراء والنسخ */
         .result-action-box {
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 12px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             font-weight: bold;
-            font-size: 13.5px;
+            font-size: 13px;
         }
 
-        .action-green {
-            background: var(--primary-light);
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
-
-        .action-red {
-            background: var(--primary-red-light);
-            color: var(--primary-red);
-            border: 1px solid var(--primary-red);
-        }
+        .action-orange { background: var(--warning-orange-light); color: var(--warning-orange); border: 1px solid var(--warning-orange); }
+        .action-purple { background: var(--accent-purple-light); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+        .action-red { background: var(--primary-red-light); color: var(--primary-red); border: 1px solid var(--primary-red); }
+        .action-green { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary); }
 
         .btn-copy-action {
             background: var(--bg-card);
@@ -265,7 +335,7 @@
             border: 1px solid var(--border-color);
             border-right: 6px solid var(--warning-orange);
             border-radius: 16px;
-            padding: 25px;
+            padding: 24px;
             box-shadow: var(--card-shadow);
         }
 
@@ -281,9 +351,9 @@
 
         .system-facts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
         }
 
         .fact-card {
@@ -298,19 +368,17 @@
 
         .fact-card i {
             font-size: 22px;
-            color: var(--warning-orange);
         }
 
         .fact-info b {
             display: block;
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--text-muted);
         }
 
         .fact-info span {
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 800;
-            color: var(--text-main);
         }
 
         .paths-wrapper {
@@ -333,7 +401,7 @@
 
         .path-title {
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -345,8 +413,8 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 8px;
-            font-size: 13px;
-            direction: ltr; /* اتجاه المسار البرمجي */
+            font-size: 12.5px;
+            direction: ltr;
         }
 
         .path-node {
@@ -357,14 +425,12 @@
             font-weight: 600;
         }
 
-        .path-node.highlight {
-            background: var(--warning-orange);
-            color: #ffffff;
-            border-color: var(--warning-orange);
-        }
+        .path-node.highlight-orange { background: var(--warning-orange); color: #fff; border-color: var(--warning-orange); }
+        .path-node.highlight-red { background: var(--primary-red); color: #fff; border-color: var(--primary-red); }
+        .path-node.highlight-green { background: var(--primary); color: #fff; border-color: var(--primary); }
 
         .path-arrow {
-            color: var(--warning-orange);
+            color: var(--text-muted);
             font-weight: bold;
         }
 
@@ -422,14 +488,120 @@
 
     <!-- رأس الصفحة -->
     <header class="page-header">
-        <h1><i class="fa-solid fa-calendar-days"></i> تعليمات وضوابط الحالات الموسمية</h1>
-        <p>الضوابط الرسمية للتعامل مع انقطاع المساعدات الموسمية (قاعدة الـ 12 شهراً ومسارات السيستم)</p>
+        <h1><i class="fa-solid fa-clipboard-check"></i> تعليمات استقبال شكاوى عدم استلام الدعم</h1>
+        <p>الضوابط الرسمية المعتمدة للتعامل مع شكاوى عدم الاستلام (موسمي أ - موسمي ب - شهري)</p>
     </header>
 
-    <!-- مقارنة الحالات الموسمية -->
-    <div class="scenarios-container">
+    <!-- بانر التنبيه الإداري الرسمي -->
+    <div class="alert-banner">
+        <i class="fa-solid fa-bullhorn"></i>
+        <div class="alert-banner-text">
+            <h3>مساء الخير يا شباب 📢</h3>
+            <p>برجاء الالتزام التام بالتعليمات التالية عند استقبال شكاوى عدم استلام الدعم والكراتين للعملاء وفقاً لنوع وتصنيف الحالة.</p>
+        </div>
+    </div>
 
-        <!-- الحالة الأولى: أكثر من سنة -->
+    <!-- شريط البحث الحي السريع -->
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث في التعليمات (موسمي أ، موسمي ب، شهري، تحت الدراسة، انقطاع خدمة، طلب جديد)..." onkeyup="filterCases()">
+    </div>
+
+    <!-- شبكة مقارنة الحالات -->
+    <div class="scenarios-container" id="casesGrid">
+
+        <!-- 1. موسمي (أ) -->
+        <div class="condition-card card-seasonal-a">
+            <div>
+                <div class="condition-header">
+                    <div class="condition-icon icon-orange">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div class="condition-title">
+                        <h3>1. موسمي ( أ )</h3>
+                        <span>الحالة تحت الدراسة حالياً</span>
+                    </div>
+                </div>
+                <p class="condition-desc" style="margin-top:14px;">
+                    في حالة اتصال عميل <b>موسمي تصنيف ( أ )</b> يفيد بعدم استلام الدعم:
+                    <br>
+                    👈 <b>يتم توضيح أن الحالة تحت الدراسة حالياً، دون تسجيل شكوى انقطاع خدمة.</b>
+                </p>
+                <div class="template-box">
+                    💬 <b>الرد على العميل:</b> "تمت مراجعة بيانات حضرتك، والحالة حالياً قيد الدراسة من قبل إدارة العمليات، وبمجرد صدور القرار سيتم إبلاغ حضرتك مباشرة."
+                </div>
+            </div>
+
+            <div class="result-action-box action-orange">
+                <span>⚠️ توضيح: قيد الدراسة (ممنوع تسجيل شكوى)</span>
+                <button class="btn-copy-action" onclick="copyActionText('تم توضيح أن الحالة تحت الدراسة حالياً دون تسجيل شكوى انقطاع خدمة')">
+                    <i class="fa-regular fa-copy"></i> نسخ الرد
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. موسمي (ب) -->
+        <div class="condition-card card-seasonal-b">
+            <div>
+                <div class="condition-header">
+                    <div class="condition-icon icon-purple">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <div class="condition-title">
+                        <h3>2. موسمي ( ب )</h3>
+                        <span>مواسم محددة فقط</span>
+                    </div>
+                </div>
+                <p class="condition-desc" style="margin-top:14px;">
+                    في حالة اتصال عميل <b>موسمي تصنيف ( ب )</b> يفيد بعدم استلام الدعم:
+                    <br>
+                    👈 <b>لا يتم تسجيل شكوى انقطاع خدمة نهائياً.</b>
+                </p>
+                <div class="template-box">
+                    💬 <b>الرد على العميل:</b> "تصنيف حضرتك مسجل كموسمي يصرف في حملات ومواسم محددة فقط (مثل المواسم الكبرى)، ولا تصرف كرتونة بشكل دوري."
+                </div>
+            </div>
+
+            <div class="result-action-box action-purple">
+                <span>🛑 لا يتم تسجيل شكوى انقطاع خدمة</span>
+                <button class="btn-copy-action" onclick="copyActionText('تم توضيح طبيعة التصنيف الموسمي (ب) - لا يتم تسجيل شكوى انقطاع خدمة')">
+                    <i class="fa-regular fa-copy"></i> نسخ الرد
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. حالات شهري -->
+        <div class="condition-card card-monthly">
+            <div>
+                <div class="condition-header">
+                    <div class="condition-icon icon-red">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <div class="condition-title">
+                        <h3>3. حالات شهري</h3>
+                        <span>استحقاق شهري دائم</span>
+                    </div>
+                </div>
+                <p class="condition-desc" style="margin-top:14px;">
+                    في حالة اتصال عميل <b>شهري (دائم)</b> يفيد بعدم استلام الدعم أو انقطاع الكرتونة:
+                    <br>
+                    👈 <b>يتم تسجيل شكوى انقطاع خدمة في حالة عدم استلام الدعم.</b>
+                </p>
+                <!-- تم حذف كلمة "/ موسمي" وأصبحت لحالات [شهري] فقط -->
+                <div class="template-box">
+                    📋 <b>صيغة الشكوى:</b> الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشكو من انقطاع الكرتونة من شهر [..] إلى شهر [..] - الحالة تستلم [شهري] - محافظة [المحافظة] - كود الحالة [الكود] تتبع مشروع (اسم المشروع)
+                </div>
+            </div>
+
+            <div class="result-action-box action-red">
+                <span>📦 الإجراء: تسجيل شكوى انقطاع خدمة</span>
+                <button class="btn-copy-action" onclick="copyActionText('الحالة [اسم الحالة] من جمعية [اسم الجمعية] تشكو من انقطاع الكرتونة من شهر [..] إلى شهر [..] - الحالة تستلم [شهري] - محافظة [المحافظة] - كود الحالة [الكود] تتبع مشروع (اسم المشروع)')">
+                    <i class="fa-regular fa-copy"></i> نسخ الصيغة
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. انقطاع أكثر من سنة -->
         <div class="condition-card card-more-year">
             <div>
                 <div class="condition-header">
@@ -437,43 +609,23 @@
                         <i class="fa-solid fa-clock-rotate-left"></i>
                     </div>
                     <div class="condition-title">
-                        <h3>انقطاع أكثر من سنة</h3>
-                        <span>مرور 12 شهراً فأكثر</span>
+                        <h3>4. انقطاع أكثر من سنة (عام)</h3>
+                        <span>مرور 12 شهراً فأكثر على آخر استلام</span>
                     </div>
                 </div>
                 <p class="condition-desc" style="margin-top:14px;">
-                    الحالات المسجلة التي <b>لم تستلم أي مساعدات أو كراتين منذ أكثر من سنة (12 شهر أو أكثر)</b>.
+                    أي حالة (شهري أو موسمي) <b>مر على عدم استلامها 12 شهراً أو أكثر</b>:
+                    <br>
+                    👈 تسقط الشكوى نهائياً ويتم تقديم  لـ <b>تقديم طلب مساعدة جديد</b>.
                 </p>
+                <div class="template-box">
+                    📝 <b>التوجيه:</b> طلب مساعدة جديدة
+                </div>
             </div>
 
             <div class="result-action-box action-green">
                 <span>✅ الإجراء: تقديم طلب مساعدة جديد</span>
-                <button class="btn-copy-action" onclick="copyActionText('تقديم طلب مساعدة جديد (انقطاع أكثر من سنة)')">
-                    <i class="fa-regular fa-copy"></i> نسخ
-                </button>
-            </div>
-        </div>
-
-        <!-- الحالة الثانية: أقل من سنة (الحالات أ) -->
-        <div class="condition-card card-less-year">
-            <div>
-                <div class="condition-header">
-                    <div class="condition-icon icon-red">
-                        <i class="fa-solid fa-box-open"></i>
-                    </div>
-                    <div class="condition-title">
-                        <h3>انقطاع أقل من سنة (أ)</h3>
-                        <span>فترة انقطاع أقل من 12 شهر</span>
-                    </div>
-                </div>
-                <p class="condition-desc" style="margin-top:14px;">
-                    الحالات الموسمية تصنيف <b>( أ )</b> في حالة عدم الاستلام خلال فترة <b>أقل من سنة</b>.
-                </p>
-            </div>
-
-            <div class="result-action-box action-red">
-                <span>📦 الإجراء: تسجيل شكوى انقطاع الخدمة</span>
-                <button class="btn-copy-action" onclick="copyActionText('تسجيل شكوى انقطاع كرتونة (موسمي أ - أقل من سنة)')">
+                <button class="btn-copy-action" onclick="copyActionText('تقديم طلب مساعدة جديد (انقطاع أكثر من 12 شهر)')">
                     <i class="fa-regular fa-copy"></i> نسخ
                 </button>
             </div>
@@ -484,12 +636,12 @@
     <!-- صندوق إجراءات السيستم البرمجي -->
     <div class="system-action-box">
         <div class="system-header">
-            <i class="fa-solid fa-gears"></i> إجراءات تسجيل مكالمات الحالات الموسمية بالنظام (Action System):
+            <i class="fa-solid fa-gears"></i> إجراءات تسجيل المكالمات بالسيستم (System Call Actions):
         </div>
 
         <div class="system-facts-grid">
             <div class="fact-card">
-                <i class="fa-solid fa-user-check"></i>
+                <i class="fa-solid fa-user-check" style="color:var(--primary);"></i>
                 <div class="fact-info">
                     <b>نوع التسجيل:</b>
                     <span style="color:var(--primary);">Beneficiary</span>
@@ -497,67 +649,75 @@
             </div>
 
             <div class="fact-card">
-                <i class="fa-solid fa-phone-volume"></i>
+                <i class="fa-solid fa-phone-volume" style="color:var(--warning-orange);"></i>
                 <div class="fact-info">
-                    <b>تصنيف Call Logs:</b>
-                    <span style="color:var(--primary);">Inquiry / استفسار</span>
+                    <b>موسمي (أ) وموسمي (ب):</b>
+                    <span style="color:var(--warning-orange);">Inquiry / استفسار</span>
+                </div>
+            </div>
+
+            <div class="fact-card">
+                <i class="fa-solid fa-file-shield" style="color:var(--primary-red);"></i>
+                <div class="fact-info">
+                    <b>حالات شهري (انقطاع):</b>
+                    <span style="color:var(--primary-red);">Complaint / شكوى</span>
                 </div>
             </div>
         </div>
 
-        <p style="font-size: 13px; font-weight: bold; margin-bottom: 12px; color: var(--text-muted);">
-            مسارات الإجراءات المتاحة داخل السيستم (Breadcrumb Paths):
+        <p style="font-size: 13.5px; font-weight: bold; margin-bottom: 14px; color: var(--text-muted);">
+            مسارات الإجراءات المعتمدة داخل السيستم (Breadcrumb Paths):
         </p>
 
         <div class="paths-wrapper">
-            <!-- مسار 1 -->
-            <div class="path-row">
+            <!-- مسار شكوى انقطاع شهري -->
+            <div class="path-row" style="border-right: 4px solid var(--primary-red);">
                 <div class="path-title">
-                    <i class="fa-solid fa-arrow-right-arrow-left" style="color:var(--warning-orange);"></i>
-                    <span>1. مسار توجيه محتاج:</span>
+                    <i class="fa-solid fa-triangle-exclamation" style="color:var(--primary-red);"></i>
+                    <span>مسار تسجيل شكوى انقطاع (لحالات الشهري فقط):</span>
                 </div>
                 <div class="path-breadcrumb">
-                    <span class="path-node">CaLL Actions</span>
+                    <span class="path-node">Call Actions</span>
                     <span class="path-arrow">➔</span>
-                    <span class="path-node">Inquiry CALLs</span>
+                    <span class="path-node">Complaint CALLs</span>
                     <span class="path-arrow">➔</span>
-                    <span class="path-node highlight">add Inquiry</span>
+                    <span class="path-node highlight-red">addComplaint</span>
                     <span class="path-arrow">➔</span>
-                    <span class="path-node highlight" style="direction: rtl;">توجيه محتاج</span>
+                    <span class="path-node highlight-red" style="direction: rtl;">شكوى انقطاع خدمة</span>
                 </div>
             </div>
 
-            <!-- مسار 2 -->
-            <div class="path-row">
+            <!-- مسار استفسار موسمي أ و ب -->
+            <div class="path-row" style="border-right: 4px solid var(--warning-orange);">
                 <div class="path-title">
-                    <i class="fa-solid fa-truck-moving" style="color:var(--accent-blue);"></i>
-                    <span>2. مسار نقل مساعدة:</span>
+                    <i class="fa-solid fa-headset" style="color:var(--warning-orange);"></i>
+                    <span>مسار تسجيل استفسار موسمي (أ) و (ب):</span>
                 </div>
                 <div class="path-breadcrumb">
-                    <span class="path-node">CaLL Actions</span>
+                    <span class="path-node">Call Actions</span>
                     <span class="path-arrow">➔</span>
                     <span class="path-node">Inquiry CALLs</span>
                     <span class="path-arrow">➔</span>
-                    <span class="path-node highlight">add Inquiry</span>
+                    <span class="path-node highlight-orange">add Inquiry</span>
                     <span class="path-arrow">➔</span>
-                    <span class="path-node highlight" style="direction: rtl;">نقل مساعدة</span>
+                    <span class="path-node highlight-orange" style="direction: rtl;">استفسار عام / توضيح</span>
                 </div>
             </div>
 
-            <!-- مسار 3 -->
-            <div class="path-row">
+            <!-- مسار تقديم طلب جديد (أكثر من سنة) -->
+            <div class="path-row" style="border-right: 4px solid var(--primary);">
                 <div class="path-title">
                     <i class="fa-solid fa-file-circle-plus" style="color:var(--primary);"></i>
-                    <span>3. مسار تقديم طلب جديد:</span>
+                    <span>مسار تقديم طلب جديد (انقطاع أكثر من 12 شهر):</span>
                 </div>
                 <div class="path-breadcrumb">
-                    <span class="path-node">CaLL Actions</span>
+                    <span class="path-node">Call Actions</span>
                     <span class="path-arrow">➔</span>
                     <span class="path-node">Inquiry CALLs</span>
                     <span class="path-arrow">➔</span>
-                    <span class="path-node highlight">add Inquiry</span>
+                    <span class="path-node highlight-green">add Inquiry</span>
                     <span class="path-arrow">➔</span>
-                    <span class="path-node highlight" style="direction: rtl;">تقديم طلب مستحق</span>
+                    <span class="path-node highlight-green" style="direction: rtl;">تقديم طلب مستحق</span>
                 </div>
             </div>
         </div>
@@ -581,6 +741,21 @@
             setTimeout(() => {
                 toast.classList.remove('show');
             }, 2200);
+        });
+    }
+
+    // فلترة وبحث الحالات
+    function filterCases() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.condition-card');
+
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (text.includes(query)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
         });
     }
 
