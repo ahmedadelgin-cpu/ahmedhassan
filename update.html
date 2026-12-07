@@ -314,12 +314,18 @@
             animation: fadeIn 0.3s ease;
         }
 
-        .update-card.card-urgent {
-            border-right-color: var(--accent-red);
-        }
+        .update-card.card-urgent { border-right-color: var(--accent-red); }
+        .update-card.card-active { border-right-color: var(--primary); }
+        .update-card.card-alert { border-right-color: var(--accent-orange); }
 
-        .update-card.card-alert {
-            border-right-color: var(--accent-orange);
+        /* ستايل الكروت المنتهية */
+        .update-card.card-ended {
+            border-right-color: #94a3b8;
+            opacity: 0.85;
+            background: var(--bg-card);
+        }
+        .update-card.card-ended:hover {
+            opacity: 1;
         }
 
         @keyframes fadeIn {
@@ -400,6 +406,19 @@
             padding: 3px 10px;
             border-radius: var(--radius-full);
             font-weight: 900;
+        }
+
+        /* بادج التحديثات المنتهية */
+        .badge-ended {
+            background: #64748b;
+            color: #ffffff;
+            font-size: 11.5px;
+            padding: 3px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .update-date {
@@ -549,7 +568,6 @@
             gap: 9px;
         }
 
-        /* بوكس العد التنازلي ونهاية الشهر */
         .countdown-alert-box {
             background: linear-gradient(135deg, rgba(225, 29, 72, 0.12), rgba(217, 119, 6, 0.12));
             border: 2px solid var(--accent-red);
@@ -700,7 +718,7 @@
 
 <div class="container">
 
-    <!-- بانر تعريف الصفحة -->
+    <!-- بانر تعريف الصفحة بتاريخ اليوم المحدث -->
     <div class="page-intro-banner">
         <div class="intro-title-box">
             <div class="intro-icon">
@@ -708,175 +726,157 @@
             </div>
             <div>
                 <h2>سجل آخر التحديثات والتعليمات</h2>
-                <p>تنبيهات الجودة، الكول لوج، وتسليمات شهر نوفمبر</p>
+                <p>تعليمات شكاوى الدعم، ضوابط الحالات، وسجل التحديثات المعتمد</p>
             </div>
         </div>
         <div class="intro-badges-group">
             <div class="update-date-badge">
                 <i class="fa-regular fa-calendar-check"></i>
-                <span>تحديث اليوم: 26 / 11 / 2026</span>
+                <span>تحديث اليوم: 07 / 12 / 2026</span>
             </div>
             <div class="program-tag-badge">
-                <i class="fa-solid fa-headset"></i>
-                <span>تنبيهات السيستم والجودة</span>
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>تعليمات عدم استلام الدعم</span>
             </div>
         </div>
     </div>
 
     <div class="updates-list">
 
-        <!-- ====== الكارت الجديد: تنبيه الكواليتي وتسجيل الأكشن على السيستم ====== -->
-        <div class="update-card card-urgent" style="border-right: 6px solid var(--accent-red); box-shadow: var(--shadow-md);">
+        <!-- ====== التحديث الأحدث والنشط: تاريخ اليوم 07 / 12 / 2026 ====== -->
+        <div class="update-card card-active" style="border-right: 6px solid var(--primary); box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.15);">
             <div class="update-header">
                 <div class="update-tags">
-                    <span class="badge-category" style="background: var(--accent-red-light); color: var(--accent-red);">
-                        <i class="fa-solid fa-circle-exclamation"></i> تنبيه كواليتي وعمليات
+                    <span class="badge-category" style="background: var(--primary-light); color: var(--primary); border: 1.5px solid var(--primary);">
+                        <i class="fa-solid fa-shield-halved"></i> تعليمات استلام الدعم
                     </span>
                     <span class="badge-blue">
-                        <i class="fa-solid fa-headset"></i> Call Log & Inquiry
+                        <i class="fa-solid fa-users"></i> شهري وموسمي (أ - ب)
                     </span>
-                    <span class="badge-new">تنبيه عاجل @all</span>
+                    <span class="badge-new" style="background: var(--primary);">تحديث اليوم 🟢</span>
                 </div>
                 <span class="update-date">
+                    <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 07 / 12 / 2026
+                </span>
+            </div>
+
+            <h3 class="update-title" style="color: var(--primary); display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>مساء الخير يا شباب 📢 | برجاء الالتزام بالتعليمات التالية عند استقبال شكاوى عدم استلام الدعم:</span>
+            </h3>
+
+            <!-- موسمي أ -->
+            <div class="rule-box rule-general" style="border-right: 4px solid var(--warning-orange);">
+                <p class="rule-text">
+                    <i class="fa-solid fa-hourglass-half" style="color: var(--warning-orange);"></i>
+                    <span>
+                        <b>موسمي (أ):</b> يتم توضيح أن الحالة <u>تحت الدراسة حاليًا</u>، <b>دون تسجيل شكوى انقطاع خدمة</b>.
+                    </span>
+                </p>
+            </div>
+
+            <!-- موسمي ب -->
+            <div class="rule-box rule-group-purple" style="border-right: 4px solid var(--accent-purple);">
+                <p class="rule-text">
+                    <i class="fa-solid fa-ban" style="color: var(--accent-purple);"></i>
+                    <span>
+                        <b>موسمي (ب):</b> <b>لا يتم تسجيل شكوى انقطاع خدمة نهائياً</b> (توضيح أنها مخصصة لحملات ومواسم محددة فقط).
+                    </span>
+                </p>
+            </div>
+
+            <!-- شهري -->
+            <div class="rule-box rule-warning-red" style="border-right: 4px solid var(--accent-red); background: var(--accent-red-light);">
+                <p class="rule-text">
+                    <i class="fa-solid fa-circle-check" style="color: var(--accent-red);"></i>
+                    <span>
+                        <b>شهري:</b> <b>يتم تسجيل شكوى انقطاع خدمة</b> في حالة عدم استلام الدعم.
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <!-- ====== التحديث السابق (منتهي): تنبيه الكواليتي وتقفيل الشهر ====== -->
+        <div class="update-card card-ended">
+            <div class="update-header">
+                <div class="update-tags">
+                    <span class="badge-category" style="background: #e2e8f0; color: #475569;">
+                        <i class="fa-solid fa-circle-exclamation"></i> كواليتي وعمليات
+                    </span>
+                    <span class="badge-blue" style="background: #e2e8f0; color: #475569;">
+                        <i class="fa-solid fa-headset"></i> Call Log & Inquiry
+                    </span>
+                    <span class="badge-ended">
+                        <i class="fa-solid fa-check-double"></i> تم الانتهاء وتقفيل الشهر
+                    </span>
+                </div>
+                <span class="update-date" style="color: #64748b; background: #f1f5f9; border-color: #cbd5e1;">
                     <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 26 / 11 / 2026
                 </span>
             </div>
 
-            <h3 class="update-title" style="color: var(--accent-red); display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-bullhorn"></i>
-                <span>مساء الخير للجميع 😊 | تنبيه هام جداً بخصوص تسجيل الأكشن والكول لوج 📣📣</span>
+            <h3 class="update-title" style="color: #475569;">
+                مساء الخير للجميع 😊 | تنبيه بخصوص تسجيل الأكشن والكول لوج 📢
             </h3>
 
-            <!-- المشكلة -->
-            <div class="rule-box rule-warning-red">
-                <p class="rule-text">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>
-                        <b>المشكلة الحالية:</b> للأسف الفترة دي بنقع في نقطة مهمة جداً والناس بتنساها كتير، وده مأثر على أرقامنا بشكل كبير أوي في الكواليتي (Quality) بتاعتنا كلنا..
-                    </span>
+            <div class="rule-box" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                <p class="rule-text" style="color: #64748b;">
+                    <i class="fa-solid fa-info-circle" style="color: #94a3b8;"></i>
+                    <span><b>ملاحظة:</b> انتهت فترة هذا التنبيه، وتم التأكيد على ضرورة تسجيل الأكشن والـ Call log بدقة قبل إنهاء كل مكالمة.</span>
                 </p>
-                <div class="warning-highlight" style="font-size: 15.5px; border-top-color: rgba(225, 29, 72, 0.4);">
-                    <i class="fa-solid fa-xmark"></i>
-                    <span>المشكلة هي: <b>عدم تسجيل الأكشن على السيستم</b> سواء (Call log & Inquiry) أو تسجيله بشكل خاطئ بدون أي أسباب!</span>
-                </div>
-            </div>
-
-            <!-- المطلوب من الجميع -->
-            <div class="rule-box rule-group-1" style="background: var(--primary-light); border-color: var(--primary);">
-                <p class="rule-text" style="color: var(--primary); font-size: 16.5px;">
-                    <i class="fa-solid fa-circle-check" style="color: var(--primary); font-size: 19px;"></i>
-                    <span>
-                        <b>المطلوب والواجب تنفيذه:</b> محتاجين نركز الفترة دي جداً جداً جداً في <u>تسجيل كل حاجة على السيستم قبل ما نقفل المكالمة مع العملاء</u> بعد إذنكم.
-                    </span>
-                </p>
-            </div>
-
-            <!-- شريط التنبيه الأخير وتقفيل الشهر -->
-            <div class="countdown-alert-box">
-                <div class="alert-msg">
-                    <i class="fa-solid fa-hand"></i>
-                    <span>@all 🛑 ياريت كلنا نركز الفترة اللي جاية علشان نحافظ على أرقامنا وكفاءتنا!</span>
-                </div>
-                <div class="alert-pill">
-                    <i class="fa-solid fa-hourglass-half"></i>
-                    <span>فاضل 5 أيام ونقفل الشهر</span>
-                </div>
             </div>
         </div>
 
-        <!-- ====== الكارت الأول: تغييرات تسليمات نوفمبر ====== -->
-        <div class="update-card card-urgent">
+        <!-- ====== التحديث السابق (منتهي): تغييرات تسليمات نوفمبر ====== -->
+        <div class="update-card card-ended">
             <div class="update-header">
                 <div class="update-tags">
-                    <span class="badge-category">
-                        <i class="fa-solid fa-bell"></i> تغييرات تسليمات نوفمبر
+                    <span class="badge-category" style="background: #e2e8f0; color: #475569;">
+                        <i class="fa-solid fa-bell"></i> تسليمات نوفمبر السابقة
                     </span>
-                    <span class="badge-program">
+                    <span class="badge-program" style="background: #e2e8f0; color: #475569;">
                         <i class="fa-solid fa-boxes-packing"></i> فري مارت و كراتين
                     </span>
-                    <span class="badge-new">هام</span>
+                    <span class="badge-ended">
+                        <i class="fa-solid fa-box-archive"></i> أرشيف - منتهي
+                    </span>
                 </div>
-                <span class="update-date">
+                <span class="update-date" style="color: #64748b; background: #f1f5f9; border-color: #cbd5e1;">
                     <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 17 / 11 / 2026
                 </span>
             </div>
 
-            <h3 class="update-title">يا شباب ناخد بالنا عشان في تغيرات في تسليمات نوفمبر 📢📢</h3>
+            <h3 class="update-title" style="color: #475569;">تغيرات تسليمات نوفمبر (تسليمات سابقة منتهية) 📢</h3>
 
-            <div class="rule-box rule-general">
-                <p class="rule-text">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span>▪️ تسليمات هذا الشهر في شنط بدلاً من الكراتين</span>
-                </p>
-            </div>
-
-            <div class="rule-box rule-group-1">
-                <div class="gov-badges">
-                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> المنوفيه</span>
-                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> الغربيه</span>
-                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> بني سويف</span>
-                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> الفيوم</span>
-                </div>
-                <p class="rule-text">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <span>▪️ المنوفيه و الغربيه و بني سويف و الفيوم هيستلموا ٣ كيس ارز و كيلو لحمه لكل مستفيد فقط</span>
-                </p>
-            </div>
-
-            <div class="rule-box rule-group-2">
-                <div class="gov-badges">
-                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> بورسعيد</span>
-                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> السويس</span>
-                </div>
-                <p class="rule-text">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <span>▪️ بورسعيد و السويس يحصل كل مستفيد علي كيلو لحوم بالاضافه الي الشنطه المخصصه لة</span>
+            <div class="rule-box" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                <p class="rule-text" style="color: #64748b;">
+                    <i class="fa-solid fa-bag-shopping" style="color: #94a3b8;"></i>
+                    <span>تسليمات شهر نوفمبر كانت في شنط بدلاً من الكراتين وفق الحصص المحددة للمحافظات.</span>
                 </p>
             </div>
         </div>
 
-        <!-- ====== الكارت الثاني: الجمعيات + كرتونة سما ====== -->
-        <div class="update-card card-alert">
+        <!-- ====== التحديث السابق (منتهي): كرتونة سما والجمعيات ====== -->
+        <div class="update-card card-ended">
             <div class="update-header">
                 <div class="update-tags">
-                    <span class="badge-purple">
+                    <span class="badge-purple" style="background: #e2e8f0; color: #475569;">
                         <i class="fa-solid fa-building-ngo"></i> تنبيهات الجمعيات والكراتين
                     </span>
-                    <span class="badge-new">انتبه قبل تسجيل شكوى</span>
+                    <span class="badge-ended">
+                        <i class="fa-solid fa-box-archive"></i> أرشيف - منتهي
+                    </span>
                 </div>
-                <span class="update-date">
+                <span class="update-date" style="color: #64748b; background: #f1f5f9; border-color: #cbd5e1;">
                     <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 17 / 11 / 2026
                 </span>
             </div>
 
-            <!-- جمعيات استلمت 1 كجم لحمة + 3 أرز -->
-            <div class="rule-box rule-group-purple">
-                <p class="rule-text">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <span>في جمعيات استلمت ( ١ كجم لحمه + ٣ ارز ) ومنها:</span>
+            <div class="rule-box" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                <p class="rule-text" style="color: #64748b;">
+                    <i class="fa-solid fa-scale-balanced" style="color: #94a3b8;"></i>
+                    <span>تنبيه كرتونة سما (كيس سكر وزن 800 جرام يعادل عدد 2 كيس وزن كل منهما 400 جرام).</span>
                 </p>
-                <ul class="assoc-list">
-                    <li class="assoc-item">
-                        <i class="fa-solid fa-building"></i>
-                        <span>نهضة وتنمية شنشور</span>
-                    </li>
-                    <li class="assoc-item">
-                        <i class="fa-solid fa-building"></i>
-                        <span>الجمعية الشرعية لتعاون العاملين بالكتاب والسنة بتفهنا العزب محافظة الغربية</span>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- تنبيه كرتونة سما -->
-            <div class="rule-box rule-warning-red">
-                <p class="rule-text">
-                    <i class="fa-solid fa-scale-balanced"></i>
-                    <span>ويرجى العلم أيضاً: كرتونة سما بها ١ كيس سكر وزن ٨٠٠ جرام وهو ما يعادل عدد ٢ كيس وزن كل منهم ٤٠٠ جرام</span>
-                </p>
-                <div class="warning-highlight">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>ناخد بالنا يا شباب قبل ما نسجل شكوى عدم مطابقة المكونات</span>
-                </div>
             </div>
         </div>
 
