@@ -33,6 +33,7 @@
             --bg-base: #f8fafc;
             --bg-glass: rgba(255, 255, 255, 0.92);
             --bg-card: #ffffff;
+            --bg-table-alt: #f1f5f9;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-subtle: rgba(226, 232, 240, 0.95);
@@ -64,6 +65,7 @@
             --bg-base: #090d16;
             --bg-glass: rgba(15, 23, 42, 0.92);
             --bg-card: #0f172a;
+            --bg-table-alt: #1e293b;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border-subtle: rgba(51, 65, 85, 0.7);
@@ -71,6 +73,10 @@
             --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
             --shadow-md: 0 12px 25px rgba(0, 0, 0, 0.55);
             --shadow-hover: 0 20px 35px rgba(16, 185, 129, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         * {
@@ -478,6 +484,39 @@
             border: 2px dashed var(--accent-red);
         }
 
+        .rule-action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .jump-carton-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: 1.5px solid var(--primary);
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px var(--primary-glow);
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .jump-carton-btn:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px var(--primary-glow);
+        }
+
         .rule-text {
             font-size: 16px;
             font-weight: 800;
@@ -526,6 +565,137 @@
         .rule-group-2 .gov-chip {
             color: var(--accent-blue);
             border-color: var(--accent-blue);
+        }
+
+        .rule-general .gov-chip {
+            color: var(--accent-orange);
+            border-color: var(--accent-orange);
+        }
+
+        /* ستايل جدول مكونات الكرتونة */
+        .components-table-wrapper {
+            margin-top: 18px;
+            border: 1.5px solid var(--primary);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: var(--bg-card);
+            box-shadow: var(--shadow-sm);
+            scroll-margin-top: 95px;
+        }
+
+        .components-table-wrapper.highlight-target {
+            animation: highlightCarton 1.4s ease;
+        }
+
+        @keyframes highlightCarton {
+            0% { box-shadow: 0 0 0 0 var(--primary-glow); }
+            40% { box-shadow: 0 0 0 6px var(--primary-glow); }
+            100% { box-shadow: var(--shadow-sm); }
+        }
+
+        .components-table-header {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 13px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .components-table-header h4 {
+            margin: 0;
+            font-size: 16.5px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .items-count-pill {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 3px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .components-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 15px;
+        }
+
+        .components-table thead th {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 900;
+            padding: 12px 18px;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .components-table thead th:nth-child(2),
+        .components-table thead th:nth-child(3),
+        .components-table tbody td:nth-child(2),
+        .components-table tbody td:nth-child(3) {
+            text-align: center;
+        }
+
+        .components-table tbody td {
+            padding: 11px 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .components-table tbody tr:nth-child(odd) {
+            background: var(--bg-table-alt);
+        }
+
+        .components-table tbody tr:nth-child(even) {
+            background: var(--bg-card);
+        }
+
+        .components-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .components-table tbody tr:hover {
+            background: var(--primary-light);
+        }
+
+        .qty-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(4, 120, 87, 0.3);
+            font-weight: 900;
+            font-size: 14.5px;
+        }
+
+        .folder-highlight {
+            display: inline-block;
+            background: var(--bg-card);
+            border: 1.5px solid var(--accent-purple);
+            color: var(--accent-purple);
+            padding: 2px 12px;
+            border-radius: 8px;
+            font-weight: 900;
+            margin: 0 4px;
         }
 
         .assoc-list {
@@ -726,7 +896,7 @@
             </div>
             <div>
                 <h2>سجل آخر التحديثات والتعليمات</h2>
-                <p>تعليمات شكاوى الدعم، ضوابط الحالات، وسجل التحديثات المعتمد</p>
+                <p>تسليمات الجمعيات الخاصة لشهر ديسمبر، تعليمات شكاوى الدعم، وسجل التحديثات المعتمد</p>
             </div>
         </div>
         <div class="intro-badges-group">
@@ -735,15 +905,194 @@
                 <span>تحديث اليوم: 07 / 12 / 2026</span>
             </div>
             <div class="program-tag-badge">
-                <i class="fa-solid fa-clipboard-list"></i>
-                <span>تعليمات عدم استلام الدعم</span>
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>تسليمات الجمعيات الخاصة - ديسمبر</span>
             </div>
         </div>
     </div>
 
     <div class="updates-list">
 
-        <!-- ====== التحديث الأحدث والنشط: تاريخ اليوم 07 / 12 / 2026 ====== -->
+        <!-- ====== التحديث الجديد والنشط: تسليمات الجمعيات الخاصة شهر ديسمبر 07 / 12 / 2026 ====== -->
+        <div class="update-card card-active" style="border-right: 6px solid var(--primary); box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.15);">
+            <div class="update-header">
+                <div class="update-tags">
+                    <span class="badge-category" style="background: var(--primary-light); color: var(--primary); border: 1.5px solid var(--primary);">
+                        <i class="fa-solid fa-building-ngo"></i> تسليمات الجمعيات الخاصة
+                    </span>
+                    <span class="badge-program">
+                        <i class="fa-solid fa-box-open"></i> شهر ديسمبر 2026
+                    </span>
+                    <span class="badge-new" style="background: var(--primary);">تحديث اليوم 🟢</span>
+                </div>
+                <span class="update-date">
+                    <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 07 / 12 / 2026
+                </span>
+            </div>
+
+            <h3 class="update-title" style="color: var(--primary); display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-truck-ramp-box"></i>
+                <span>مساء الخير 📢 | تسليمات الجمعيات الخاصة شهر ديسمبر:</span>
+            </h3>
+
+            <!-- الوادي الجديد -->
+            <div class="rule-box rule-group-1">
+                <div class="gov-badges">
+                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> الوادي الجديد</span>
+                </div>
+                <div class="rule-action-row">
+                    <p class="rule-text">
+                        <i class="fa-solid fa-box"></i>
+                        <span><b>التسليمة المخصصة:</b> كرتونة الشبكة الإقليمية (موضح مكوناتها بالجدول أدناه).</span>
+                    </p>
+                    <button type="button" class="jump-carton-btn" onclick="scrollToCartonComponents()">
+                        <i class="fa-solid fa-table-list"></i>
+                        <span>عرض مكونات الكرتونة</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شمال سيناء وجنوب سيناء ومطروح -->
+            <div class="rule-box rule-group-2">
+                <div class="gov-badges">
+                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> شمال سيناء</span>
+                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> جنوب سيناء</span>
+                    <span class="gov-chip"><i class="fa-solid fa-location-dot"></i> مطروح</span>
+                </div>
+                <p class="rule-text">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span><b>التسليمة المخصصة:</b> كرتونة رقم (3).</span>
+                </p>
+            </div>
+
+            <!-- باقي المحافظات -->
+            <div class="rule-box rule-general">
+                <div class="gov-badges">
+                    <span class="gov-chip"><i class="fa-solid fa-map-location-dot"></i> باقي المحافظات</span>
+                </div>
+                <p class="rule-text">
+                    <i class="fa-solid fa-drumstick-bite"></i>
+                    <span><b>التسليمة المخصصة:</b> 1 كجم لحوم لكل مستفيد.</span>
+                </p>
+                <p class="rule-text" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(217, 119, 6, 0.35); font-size: 14.5px;">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span><b>ملاحظة:</b> أو في إمكانية استلام كرتونة مع الـ 1 كجم لحوم حسب ما هو موضح بجانب اسم العميل على البورتال.</span>
+                </p>
+            </div>
+
+            <!-- تنبيه البورتال والشيرد -->
+            <div class="rule-box rule-group-purple">
+                <p class="rule-text" style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-laptop-file"></i>
+                    <span>
+                        <b>البورتال:</b> سيكون موضحًا على البورتال التسليمة المخصصة لكل عميل بجانب اسمه؛ لتسهيل مراجعة مكونات الكرتونة مع المستفيد والتأكد من استلامه للمكونات الصحيحة.
+                    </span>
+                </p>
+                <p class="rule-text">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>
+                        <b>الشيرد:</b> مكونات الكراتين موجودة على الشيرد في فولدر باسم <span class="folder-highlight">تسليمات ديسمبر 2026</span>.
+                    </span>
+                </p>
+            </div>
+
+            <!-- جدول مكونات كرتونة الشبكة الإقليمية -->
+            <div id="regional-carton-components" class="components-table-wrapper">
+                <div class="components-table-header">
+                    <h4>
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>مكونات كرتونة الشبكة الإقليمية (المكونات التي سيتم استلامها)</span>
+                    </h4>
+                    <span class="items-count-pill">14 صنف</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="components-table">
+                        <thead>
+                            <tr>
+                                <th>الصنف</th>
+                                <th>الوحدة</th>
+                                <th>الكمية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>أرز</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">5</span></td>
+                            </tr>
+                            <tr>
+                                <td>سكر</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">2</span></td>
+                            </tr>
+                            <tr>
+                                <td>مكرونة</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">2</span></td>
+                            </tr>
+                            <tr>
+                                <td>لوبيا</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">1</span></td>
+                            </tr>
+                            <tr>
+                                <td>دقيق</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">2</span></td>
+                            </tr>
+                            <tr>
+                                <td>عدس أصفر</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">1</span></td>
+                            </tr>
+                            <tr>
+                                <td>فول</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">1</span></td>
+                            </tr>
+                            <tr>
+                                <td>شعرية</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">1</span></td>
+                            </tr>
+                            <tr>
+                                <td>بلح</td>
+                                <td>كجم</td>
+                                <td><span class="qty-badge">1</span></td>
+                            </tr>
+                            <tr>
+                                <td>زيت 500 مل</td>
+                                <td>زجاجة</td>
+                                <td><span class="qty-badge">2</span></td>
+                            </tr>
+                            <tr>
+                                <td>شاي 100 جم</td>
+                                <td>باكو</td>
+                                <td><span class="qty-badge">2</span></td>
+                            </tr>
+                            <tr>
+                                <td>صلصة 400 جم</td>
+                                <td>علبة</td>
+                                <td><span class="qty-badge">2</span></td>
+                            </tr>
+                            <tr>
+                                <td>ملح طعام 400 جم</td>
+                                <td>كيس</td>
+                                <td><span class="qty-badge">2</span></td>
+                            </tr>
+                            <tr>
+                                <td>جبنة 250 جم</td>
+                                <td>علبة</td>
+                                <td><span class="qty-badge">2</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== التحديث النشط: تعليمات استلام الدعم 07 / 12 / 2026 ====== -->
         <div class="update-card card-active" style="border-right: 6px solid var(--primary); box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.15);">
             <div class="update-header">
                 <div class="update-tags">
@@ -766,9 +1115,9 @@
             </h3>
 
             <!-- موسمي أ -->
-            <div class="rule-box rule-general" style="border-right: 4px solid var(--warning-orange);">
+            <div class="rule-box rule-general" style="border-right: 4px solid var(--accent-orange);">
                 <p class="rule-text">
-                    <i class="fa-solid fa-hourglass-half" style="color: var(--warning-orange);"></i>
+                    <i class="fa-solid fa-hourglass-half" style="color: var(--accent-orange);"></i>
                     <span>
                         <b>موسمي (أ):</b> يتم توضيح أن الحالة <u>تحت الدراسة حاليًا</u>، <b>دون تسجيل شكوى انقطاع خدمة</b>.
                     </span>
@@ -910,6 +1259,16 @@
         updateDateTime();
         setInterval(updateDateTime, 1000);
     });
+
+    function scrollToCartonComponents() {
+        const target = document.getElementById('regional-carton-components');
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.classList.remove('highlight-target');
+            void target.offsetWidth;
+            target.classList.add('highlight-target');
+        }
+    }
 
     function goBackHome() {
         if (window.history.length > 1 && document.referrer !== '') {
