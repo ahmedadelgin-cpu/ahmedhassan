@@ -292,9 +292,9 @@
         }
 
         .program-tag-badge {
-            background: var(--accent-orange-light);
-            color: var(--accent-orange);
-            border: 1.5px solid var(--accent-orange);
+            background: var(--accent-blue-light);
+            color: var(--accent-blue);
+            border: 1.5px solid var(--accent-blue);
             padding: 7px 18px;
             border-radius: var(--radius-full);
             font-size: 14px;
@@ -408,6 +408,16 @@
         .badge-new {
             background: var(--accent-red);
             color: #ffffff;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            font-weight: 900;
+        }
+
+        .badge-active-status {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
             font-size: 11px;
             padding: 3px 10px;
             border-radius: var(--radius-full);
@@ -896,24 +906,87 @@
             </div>
             <div>
                 <h2>سجل آخر التحديثات والتعليمات</h2>
-                <p>تسليمات الجمعيات الخاصة لشهر ديسمبر، تعليمات شكاوى الدعم، وسجل التحديثات المعتمد</p>
+                <p>ضوابط المكالمات والأداء، تسليمات الجمعيات الخاصة لشهر ديسمبر، وتعليمات شكاوى الدعم</p>
             </div>
         </div>
         <div class="intro-badges-group">
             <div class="update-date-badge">
                 <i class="fa-regular fa-calendar-check"></i>
-                <span>تحديث اليوم: 07 / 12 / 2026</span>
+                <span>تحديث اليوم: 09 / 12 / 2026</span>
             </div>
             <div class="program-tag-badge">
-                <i class="fa-solid fa-boxes-stacked"></i>
-                <span>تسليمات الجمعيات الخاصة - ديسمبر</span>
+                <i class="fa-solid fa-headset"></i>
+                <span>ضوابط المكالمات والكواليتي</span>
             </div>
         </div>
     </div>
 
     <div class="updates-list">
 
-        <!-- ====== التحديث الجديد والنشط: تسليمات الجمعيات الخاصة شهر ديسمبر 07 / 12 / 2026 ====== -->
+        <!-- ====== التحديث الأحدث والنشط: ضوابط المكالمات 09 / 12 / 2026 ====== -->
+        <div class="update-card card-active" style="border-right: 6px solid var(--primary); box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.15);">
+            <div class="update-header">
+                <div class="update-tags">
+                    <span class="badge-blue">
+                        <i class="fa-solid fa-headset"></i> ضوابط المكالمات
+                    </span>
+                    <span class="badge-purple">
+                        <i class="fa-solid fa-award"></i> Quality &amp; Performance
+                    </span>
+                    <span class="badge-new" style="background: var(--primary);">تحديث اليوم 🟢</span>
+                </div>
+                <span class="update-date">
+                    <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 09 / 12 / 2026
+                </span>
+            </div>
+
+            <h3 class="update-title" style="color: var(--primary); display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-phone-volume"></i>
+                <span>مساء الخير يا شباب 🩵 | في كام نقطة بخصوص المكالمات محتاجين نتفق عليهم ويتم تطبيقهم من النهاردة 🙏🏻:</span>
+            </h3>
+
+            <!-- نهاية المكالمة -->
+            <div class="rule-box rule-group-1">
+                <p class="rule-text">
+                    <i class="fa-solid fa-phone-slash"></i>
+                    <span>
+                        <b>نهاية المكالمة:</b> في نهاية المكالمة بننتظر العميل هو اللي يقفل، ولو مقفلش بننبه العميل إن الخط مفتوح ونستأذنه ينهي المكالمة، ولو بنادي على العميل ومش بيرد عليا بنادي عليه <b>3 مرات</b> وبعد كده بقفل الخط من عندي.
+                    </span>
+                </p>
+            </div>
+
+            <!-- الميوت والمايك -->
+            <div class="rule-box rule-general">
+                <p class="rule-text">
+                    <i class="fa-solid fa-microphone-slash"></i>
+                    <span>
+                        <b>الميوت والمايك بين المكالمات:</b> ممنوع نحط ميوت أو نرفع المايك بين المكالمات لأن ده بيأثر على صوتنا في بداية المكالمة.
+                    </span>
+                </p>
+            </div>
+
+            <!-- مشاكل الصوت والشبكة -->
+            <div class="rule-box rule-group-2">
+                <p class="rule-text">
+                    <i class="fa-solid fa-signal"></i>
+                    <span>
+                        <b>مشاكل الصوت والشبكة:</b> في بداية المكالمة أو في وسط المكالمة لو صوت العميل مش واضح أو في مشكلة في الشبكة، بطلب من العميل يوضح الصوت أو يقف في مكان فيه شبكة، وفي حالة تعذر سماع العميل تمامًا بعد طلب توضيح الصوت أكثر من مرة بيتم الطلب من العميل التواصل مرة أخرى و<b>أتأكد إنه سمعني</b> (مش بقول كلمنا تاني وأقفل).
+                    </span>
+                </p>
+            </div>
+
+            <!-- تنبيه الأداء -->
+            <div class="rule-box rule-warning-red">
+                <p class="rule-text">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>
+                        <b>تنبيه هام 🫰🏻:</b> نخلي بالنا عشان عدم الالتزام بالنقاط دي هيأثر على الـ <b>Performance</b> بتاعكوا سواء <b>Quality &amp; Short Call</b>.
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <!-- ====== التحديث النشط: تسليمات الجمعيات الخاصة شهر ديسمبر 07 / 12 / 2026 ====== -->
         <div class="update-card card-active" style="border-right: 6px solid var(--primary); box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.15);">
             <div class="update-header">
                 <div class="update-tags">
@@ -923,7 +996,7 @@
                     <span class="badge-program">
                         <i class="fa-solid fa-box-open"></i> شهر ديسمبر 2026
                     </span>
-                    <span class="badge-new" style="background: var(--primary);">تحديث اليوم 🟢</span>
+                    <span class="badge-active-status">ساري ومُفعل ✅</span>
                 </div>
                 <span class="update-date">
                     <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 07 / 12 / 2026
@@ -1102,7 +1175,7 @@
                     <span class="badge-blue">
                         <i class="fa-solid fa-users"></i> شهري وموسمي (أ - ب)
                     </span>
-                    <span class="badge-new" style="background: var(--primary);">تحديث اليوم 🟢</span>
+                    <span class="badge-active-status">ساري ومُفعل ✅</span>
                 </div>
                 <span class="update-date">
                     <i class="fa-regular fa-calendar"></i> تاريخ التحديث: 07 / 12 / 2026
@@ -1153,7 +1226,7 @@
                         <i class="fa-solid fa-circle-exclamation"></i> كواليتي وعمليات
                     </span>
                     <span class="badge-blue" style="background: #e2e8f0; color: #475569;">
-                        <i class="fa-solid fa-headset"></i> Call Log & Inquiry
+                        <i class="fa-solid fa-headset"></i> Call Log &amp; Inquiry
                     </span>
                     <span class="badge-ended">
                         <i class="fa-solid fa-check-double"></i> تم الانتهاء وتقفيل الشهر
