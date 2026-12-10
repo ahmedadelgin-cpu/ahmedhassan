@@ -141,11 +141,11 @@
             font-size: 14px;
         }
 
-        /* بطاقات الشرائح السريعة (Interactive Family Selector) */
+        /* بطاقات الشرائح السريعة */
         .family-selector-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
             margin-bottom: 25px;
         }
 
@@ -153,7 +153,7 @@
             background: var(--bg-card);
             border: 2px solid var(--border-color);
             border-radius: 14px;
-            padding: 15px;
+            padding: 16px;
             text-align: center;
             cursor: pointer;
             box-shadow: var(--card-shadow);
@@ -173,20 +173,20 @@
         }
 
         .family-card-title {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: bold;
             color: var(--text-main);
             margin-bottom: 6px;
         }
 
         .family-card-points {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 800;
             color: var(--primary);
         }
 
         .family-card-money {
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
             color: var(--accent-orange);
             margin-top: 3px;
@@ -250,6 +250,14 @@
             padding: 16px 12px;
             border-bottom: 2px solid var(--border-color);
             white-space: nowrap;
+        }
+
+        thead th.col-head {
+            cursor: pointer;
+        }
+
+        thead th.col-head:hover {
+            color: var(--primary);
         }
 
         tbody td {
@@ -329,6 +337,12 @@
             font-size: 15px;
         }
 
+        .empty-search-row td {
+            padding: 25px;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
         /* صندوق إجراءات السيستم */
         .system-action-box {
             background: var(--bg-card);
@@ -390,52 +404,40 @@
     <!-- رأس الصفحة -->
     <header class="page-header">
         <h1><i class="fa-solid fa-basket-shopping"></i> برنامج فري مارت | جدول الحصص والنقاط</h1>
-        <p>الحد الأقصى للنقاط والمنتجات والدعم المالي المقابل بحسب عدد أفراد الأسرة (اضغط على أي شريحة لتظليل عمودها بالجدول)</p>
+        <p>الحد الأقصى للنقاط والمنتجات والدعم المالي المقابل بحسب فئة الكوبون (اضغط على أي شريحة لتظليل عمودها بالجدول)</p>
     </header>
 
     <!-- بطاقات الشرائح السريعة -->
     <div class="family-selector-grid">
-        <div class="family-card" onclick="highlightColumn(5, this)">
-            <div class="family-card-title"><i class="fa-solid fa-user"></i> فرد واحد</div>
-            <div class="family-card-points">30 نقطة</div>
-            <div class="family-card-money">مقابل 200 ج</div>
+        <div class="family-card" data-col="5" onclick="highlightColumn(5, this)">
+            <div class="family-card-title"><i class="fa-solid fa-ticket"></i> كوبون 400</div>
+            <div class="family-card-points">80 نقطة</div>
+            <div class="family-card-money">مقابل 400 جنيه</div>
         </div>
 
-        <div class="family-card" onclick="highlightColumn(6, this)">
-            <div class="family-card-title"><i class="fa-solid fa-user-group"></i> فردين</div>
-            <div class="family-card-points">54 نقطة</div>
-            <div class="family-card-money">مقابل 400 ج</div>
+        <div class="family-card" data-col="6" onclick="highlightColumn(6, this)">
+            <div class="family-card-title"><i class="fa-solid fa-ticket"></i> كوبون 600</div>
+            <div class="family-card-points">120 نقطة</div>
+            <div class="family-card-money">مقابل 600 جنيه</div>
         </div>
 
-        <div class="family-card" onclick="highlightColumn(7, this)">
-            <div class="family-card-title"><i class="fa-solid fa-users"></i> 3 أفراد</div>
-            <div class="family-card-points">78 نقطة</div>
-            <div class="family-card-money">مقابل 600 ج</div>
+        <div class="family-card" data-col="7" onclick="highlightColumn(7, this)">
+            <div class="family-card-title"><i class="fa-solid fa-ticket"></i> كوبون 800</div>
+            <div class="family-card-points">160 نقطة</div>
+            <div class="family-card-money">مقابل 800 جنيه</div>
         </div>
 
-        <div class="family-card" onclick="highlightColumn(8, this)">
-            <div class="family-card-title"><i class="fa-solid fa-people-roof"></i> 4 أفراد</div>
-            <div class="family-card-points">99 نقطة</div>
-            <div class="family-card-money">مقابل 800 ج</div>
-        </div>
-
-        <div class="family-card" onclick="highlightColumn(9, this)">
-            <div class="family-card-title"><i class="fa-solid fa-people-group"></i> 5 أفراد</div>
-            <div class="family-card-points">123 نقطة</div>
-            <div class="family-card-money">مقابل 1000 ج</div>
-        </div>
-
-        <div class="family-card" onclick="highlightColumn(10, this)">
-            <div class="family-card-title"><i class="fa-solid fa-house-chimney-user"></i> 6 أفراد</div>
-            <div class="family-card-points">147 نقطة</div>
-            <div class="family-card-money">مقابل 1200 ج</div>
+        <div class="family-card" data-col="8" onclick="highlightColumn(8, this)">
+            <div class="family-card-title"><i class="fa-solid fa-ticket"></i> كوبون 1000</div>
+            <div class="family-card-points">200 نقطة</div>
+            <div class="family-card-money">مقابل 1000 جنيه</div>
         </div>
     </div>
 
     <!-- شريط البحث في السلع -->
     <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="itemSearch" class="search-input" placeholder="🔍 ابحث عن أي سلعة غذائية (أرز، سكر، زيت، عدس، جبنة...)" onkeyup="filterTable()">
+        <input type="text" id="itemSearch" class="search-input" placeholder="ابحث عن أي سلعة غذائية (أرز، لحوم، فرخة، لبن، تونة، زيت...)" onkeyup="filterTable()">
     </div>
 
     <!-- بطاقة جدول الأصناف والحصص -->
@@ -444,53 +446,59 @@
             <table id="freeMartTable">
                 <thead>
                     <tr>
-                        <th style="text-align: right; padding-right: 20px;">الصنف الغذائي</th>
+                        <th style="text-align: right; padding-right: 20px;">الصنف</th>
                         <th>الوحدة</th>
-                        <th>الوزن / الحجم</th>
+                        <th>الكمية</th>
                         <th>النقاط</th>
-                        <th class="col-head" data-col="5">فرد واحد</th>
-                        <th class="col-head" data-col="6">فردين</th>
-                        <th class="col-head" data-col="7">3 أفراد</th>
-                        <th class="col-head" data-col="8">4 أفراد</th>
-                        <th class="col-head" data-col="9">5 أفراد</th>
-                        <th class="col-head" data-col="10">6 أفراد</th>
+                        <th class="col-head" data-col="5" onclick="highlightColumn(5)">كوبون 400</th>
+                        <th class="col-head" data-col="6" onclick="highlightColumn(6)">كوبون 600</th>
+                        <th class="col-head" data-col="7" onclick="highlightColumn(7)">كوبون 800</th>
+                        <th class="col-head" data-col="8" onclick="highlightColumn(8)">كوبون 1000</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td class="col-item-name">أرز</td><td><span class="unit-badge">كيس</span></td><td>800 جم</td><td><span class="point-badge">5</span></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
-                    <tr><td class="col-item-name">مكرونة</td><td><span class="unit-badge">كيس</span></td><td>350 جم</td><td><span class="point-badge">2</span></td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td><td>5</td></tr>
-                    <tr><td class="col-item-name">لوبيا</td><td><span class="unit-badge">كيس</span></td><td>400 جم</td><td><span class="point-badge">5</span></td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
-                    <tr><td class="col-item-name">سكر</td><td><span class="unit-badge">كيس</span></td><td>400 جم</td><td><span class="point-badge">3</span></td><td>1</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
-                    <tr><td class="col-item-name">زيت طعام</td><td><span class="unit-badge">زجاجة</span></td><td>600 مل</td><td><span class="point-badge">8</span></td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
-                    <tr><td class="col-item-name">دقيق</td><td><span class="unit-badge">كجم</span></td><td>1 كجم</td><td><span class="point-badge">5</span></td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
-                    <tr><td class="col-item-name">عدس أصفر</td><td><span class="unit-badge">كيس</span></td><td>400 جم</td><td><span class="point-badge">4</span></td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
-                    <tr><td class="col-item-name">عسل أسود</td><td><span class="unit-badge">علبة</span></td><td>350 جم</td><td><span class="point-badge">4</span></td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
-                    <tr><td class="col-item-name">كندبيف</td><td><span class="unit-badge">علبة</span></td><td>340 جم</td><td><span class="point-badge">9</span></td><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td><td>4</td></tr>
-                    <tr><td class="col-item-name">جبنة فيتا</td><td><span class="unit-badge">علبة</span></td><td>250 جم</td><td><span class="point-badge">3</span></td><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td><td>4</td></tr>
-                    <tr><td class="col-item-name">فاصوليا</td><td><span class="unit-badge">كيس</span></td><td>400 جم</td><td><span class="point-badge">5</span></td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
-                    <tr><td class="col-item-name">لسان عصفور</td><td><span class="unit-badge">كيس</span></td><td>350 جم</td><td><span class="point-badge">2</span></td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
-                    <tr><td class="col-item-name">صلصة طماطم</td><td><span class="unit-badge">برطمان</span></td><td>400 جم</td><td><span class="point-badge">7</span></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td class="col-item-name">أرز</td><td><span class="unit-badge">كيس</span></td><td>800 جم</td><td><span class="point-badge">5</span></td><td>2</td><td>4</td><td>5</td><td>6</td></tr>
+                    <tr><td class="col-item-name">مكرونة</td><td><span class="unit-badge">كيس</span></td><td>350 جم</td><td><span class="point-badge">2</span></td><td>2</td><td>4</td><td>5</td><td>6</td></tr>
+                    <tr><td class="col-item-name">لوبيا</td><td><span class="unit-badge">كيس</span></td><td>400 جم</td><td><span class="point-badge">5</span></td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+                    <tr><td class="col-item-name">سكر</td><td><span class="unit-badge">كيس</span></td><td>400 جم</td><td><span class="point-badge">3</span></td><td>2</td><td>2</td><td>3</td><td>4</td></tr>
+                    <tr><td class="col-item-name">زيت 600 مل</td><td><span class="unit-badge">زجاجة</span></td><td>1</td><td><span class="point-badge">8</span></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+                    <tr><td class="col-item-name">دقيق</td><td><span class="unit-badge">كجم</span></td><td>1</td><td><span class="point-badge">5</span></td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
+                    <tr><td class="col-item-name">عدس اصفر</td><td><span class="unit-badge">كيس</span></td><td>400 جم</td><td><span class="point-badge">4</span></td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
+                    <tr><td class="col-item-name">عسل اسود 350 جم</td><td><span class="unit-badge">علبة</span></td><td>1</td><td><span class="point-badge">4</span></td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
+                    <tr><td class="col-item-name">كندبيف 340 جم</td><td><span class="unit-badge">علبة</span></td><td>1</td><td><span class="point-badge">9</span></td><td>2</td><td>3</td><td>3</td><td>4</td></tr>
+                    <tr><td class="col-item-name">جبنة فيتا 250 جم</td><td><span class="unit-badge">علبة</span></td><td>1</td><td><span class="point-badge">3</span></td><td>2</td><td>3</td><td>3</td><td>4</td></tr>
+                    <tr><td class="col-item-name">فاصوليا / لوبيا</td><td><span class="unit-badge">كيس</span></td><td>400 جم</td><td><span class="point-badge">5</span></td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+                    <tr><td class="col-item-name">لسان العصفور</td><td><span class="unit-badge">كيس</span></td><td>350 جم</td><td><span class="point-badge">2</span></td><td>1</td><td>2</td><td>2</td><td>3</td></tr>
+                    <tr><td class="col-item-name">صلصة 400 جم</td><td><span class="unit-badge">برطمان</span></td><td>1</td><td><span class="point-badge">7</span></td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td class="col-item-name">تونة 140 جم</td><td><span class="unit-badge">علبة</span></td><td>1</td><td><span class="point-badge">10</span></td><td>2</td><td>3</td><td>3</td><td>3</td></tr>
+                    <tr><td class="col-item-name">لبن 1 لتر</td><td><span class="unit-badge">علبة</span></td><td>1</td><td><span class="point-badge">11</span></td><td>2</td><td>3</td><td>3</td><td>3</td></tr>
+                    <tr><td class="col-item-name">بسكويت بالتمر 80 جم</td><td><span class="unit-badge">باكو</span></td><td>1</td><td><span class="point-badge">1</span></td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+                    <tr><td class="col-item-name">فرخة 1.2 كجم</td><td><span class="unit-badge">عدد</span></td><td>1</td><td><span class="point-badge">32</span></td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td class="col-item-name">لحوم بلدى 1 كجم</td><td><span class="unit-badge">كجم</span></td><td>1</td><td><span class="point-badge">84</span></td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td class="col-item-name">بيض 5 بيضات</td><td><span class="unit-badge">طبق</span></td><td>1</td><td><span class="point-badge">5</span></td><td>2</td><td>4</td><td>5</td><td>6</td></tr>
+                    <tr><td class="col-item-name">شعرية</td><td><span class="unit-badge">كيس</span></td><td>350 جم</td><td><span class="point-badge">2</span></td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+
+                    <!-- صف عدم وجود نتائج بحث -->
+                    <tr id="emptySearchRow" class="empty-search-row" style="display: none;">
+                        <td colspan="8">لا توجد أصناف مطابقة لبحثك</td>
+                    </tr>
 
                     <!-- صف خلاصة النقاط -->
                     <tr class="summary-row summary-points">
-                        <td colspan="4" class="summary-label"><i class="fa-solid fa-coins"></i> إجمالي عدد النقاط المستحقة:</td>
-                        <td>30</td>
-                        <td>54</td>
-                        <td>78</td>
-                        <td>99</td>
-                        <td>123</td>
-                        <td>147</td>
+                        <td colspan="4" class="summary-label"><i class="fa-solid fa-coins"></i> عدد النقاط لكل كوبون:</td>
+                        <td>80</td>
+                        <td>120</td>
+                        <td>160</td>
+                        <td>200</td>
                     </tr>
 
                     <!-- صف خلاصة الدعم بالجنيه -->
                     <tr class="summary-row summary-money">
-                        <td colspan="4" class="summary-label"><i class="fa-solid fa-hand-holding-dollar"></i> القيمة المالية للدعم المقابل:</td>
-                        <td>200 ج</td>
-                        <td>400 ج</td>
-                        <td>600 ج</td>
-                        <td>800 ج</td>
-                        <td>1000 ج</td>
-                        <td>1200 ج</td>
+                        <td colspan="4" class="summary-label"><i class="fa-solid fa-hand-holding-dollar"></i> الدعم مقابل:</td>
+                        <td>400 جنيه</td>
+                        <td>600 جنيه</td>
+                        <td>800 جنيه</td>
+                        <td>1000 جنيه</td>
                     </tr>
                 </tbody>
             </table>
@@ -525,7 +533,6 @@
         const table = document.getElementById('freeMartTable');
         const rows = table.rows;
 
-        // إزالة التظليل السابق
         if (currentHighlightedCol === colIndex) {
             clearHighlight();
             return;
@@ -533,10 +540,19 @@
 
         clearHighlight();
         currentHighlightedCol = colIndex;
-        cardElement.classList.add('active');
+
+        const targetCard = cardElement || document.querySelector(`.family-card[data-col="${colIndex}"]`);
+        if (targetCard) {
+            targetCard.classList.add('active');
+        }
 
         for (let i = 0; i < rows.length; i++) {
-            const cell = rows[i].cells[colIndex - 1];
+            const row = rows[i];
+            if (row.id === 'emptySearchRow') continue;
+
+            const isSummary = row.classList.contains('summary-row');
+            const targetIndex = isSummary ? (colIndex - 4) : (colIndex - 1);
+            const cell = row.cells[targetIndex];
             if (cell) {
                 cell.classList.add('highlighted');
             }
@@ -549,23 +565,37 @@
         currentHighlightedCol = null;
     }
 
+    // تطبيع الحروف العربية لتسهيل البحث
+    function normalizeArabic(text) {
+        return text
+            .toLowerCase()
+            .replace(/[أإآ]/g, 'ا')
+            .replace(/ة/g, 'ه')
+            .replace(/ى/g, 'ي')
+            .trim();
+    }
+
     // تصفية السلع بالبحث الحي
     function filterTable() {
-        const query = document.getElementById('itemSearch').value.toLowerCase().trim();
+        const query = normalizeArabic(document.getElementById('itemSearch').value);
         const table = document.getElementById('freeMartTable');
         const tbodyRows = table.querySelector('tbody').rows;
+        let visibleCount = 0;
 
         for (let i = 0; i < tbodyRows.length; i++) {
             const row = tbodyRows[i];
-            if (row.classList.contains('summary-row')) continue; // لا تخفِ صفوف الخلاصة
+            if (row.classList.contains('summary-row') || row.id === 'emptySearchRow') continue;
 
-            const itemName = row.querySelector('.col-item-name').textContent.toLowerCase();
+            const itemName = normalizeArabic(row.querySelector('.col-item-name').textContent);
             if (itemName.includes(query)) {
                 row.style.display = '';
+                visibleCount++;
             } else {
                 row.style.display = 'none';
             }
         }
+
+        document.getElementById('emptySearchRow').style.display = visibleCount === 0 ? '' : 'none';
     }
 
     // إدارة الوضع الليلي/النهاري
