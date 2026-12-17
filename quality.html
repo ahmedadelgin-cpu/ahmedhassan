@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="photo (3).jpg">
+    <title>كواليتي بنك الطعام | بوابة بنك الطعام المصري</title>
+
+    <!-- خط Cairo الحديث -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- مكتبة الأيقونات FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #047857;
+            --primary-hover: #065f46;
+            --primary-light: #ecfdf5;
+            --primary-glow: rgba(4, 120, 87, 0.2);
+
+            --accent-red: #dc2626;
+            --accent-red-light: #fee2e2;
+            --accent-blue: #0284c7;
+            --accent-blue-light: #e0f2fe;
+            --accent-orange: #d97706;
+            --accent-orange-light: #fef3c7;
+
+            --bg-base: #f2faf6;
+            --bg-glass: rgba(255, 255, 255, 0.92);
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-subtle: rgba(226, 232, 240, 0.95);
+
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 12px 30px -8px rgba(15, 23, 42, 0.09);
+
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-full: 9999px;
+        }
+
+        body.dark-mode {
+            --primary: #10b981;
+            --primary-hover: #34d399;
+            --primary-light: #064e3b;
+            --primary-glow: rgba(16, 185, 129, 0.35);
+
+            --accent-red: #f87171;
+            --accent-red-light: rgba(248, 113, 113, 0.16);
+            --accent-blue: #38bdf8;
+            --accent-blue-light: rgba(56, 189, 248, 0.16);
+            --accent-orange: #fbbf24;
+            --accent-orange-light: rgba(251, 191, 36, 0.16);
+
+            --bg-base: #090d16;
+            --bg-glass: rgba(15, 23, 42, 0.92);
+            --bg-card: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(51, 65, 85, 0.7);
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+            --shadow-md: 0 14px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(at 10% 10%, var(--primary-glow) 0px, transparent 40%),
+                radial-gradient(at 90% 90%, rgba(2, 132, 199, 0.08) 0px, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            background-image: url('لوجو بنك الطعام.png');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: min(560px, 85vw);
+            opacity: 0.09;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 2px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 14px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .system-logo {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid var(--primary);
+            background: #fff;
+            padding: 2px;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .brand-text p {
+            margin: 2px 0 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .theme-toggle-btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 9px 18px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 13px;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+            text-decoration: none;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-home-btn {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+
+        .back-home-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 28px auto 110px;
+            padding: 0 24px;
+        }
+
+        /* ملخص الإحصائيات */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .kpi-icon.red { background: var(--accent-red-light); color: var(--accent-red); }
+        .kpi-icon.blue { background: var(--accent-blue-light); color: var(--accent-blue); }
+
+        .kpi-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        /* شريط الأدوات والبحث */
+        .toolbar-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1 1 300px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 44px 11px 16px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-base);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: var(--bg-base);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 15px;
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .filter-pill.active, .filter-pill:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .btn-add-agent {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .btn-add-agent:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* بطاقة تقرير الكواليتي (بتصميم مطابق للصورة) */
+        .report-sheet {
+            background: var(--bg-card);
+            border-radius: 22px;
+            padding: 28px 30px;
+            box-shadow: var(--shadow-md);
+            border: 1.5px solid var(--border-subtle);
+            direction: ltr;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .report-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .report-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .report-brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .report-brand-title {
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .report-brand-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .supervisor-tag {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 1px;
+            background: var(--primary-light);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(4, 120, 87, 0.25);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .quality-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 820px;
+        }
+
+        .quality-table thead th {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            padding: 12px 10px;
+            border-bottom: 2.5px solid var(--primary);
+            text-transform: uppercase;
+        }
+
+        .quality-table thead th:first-child {
+            text-align: left;
+            padding-left: 8px;
+        }
+
+        .quality-table tbody td {
+            padding: 18px 10px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        .quality-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .quality-table tbody tr:hover {
+            background: var(--primary-light);
+        }
+
+        .agent-cell {
+            text-align: left !important;
+            padding-left: 8px !important;
+        }
+
+        .agent-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .agent-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .sup-chip {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 1px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .quality-cell-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .progress-track {
+            width: 86px;
+            height: 8px;
+            background: var(--border-subtle);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+        }
+
+        .fill-good { background: var(--primary); }
+        .fill-low { background: var(--accent-red); }
+
+        .quality-stat {
+            min-width: 48px;
+            text-align: right;
+            line-height: 1.2;
+        }
+
+        .pct-good { color: var(--primary); font-weight: 900; font-size: 15px; }
+        .pct-low { color: var(--accent-red); font-weight: 900; font-size: 15px; }
+
+        .trend-text {
+            font-size: 12px;
+            font-weight: 800;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .trend-up { color: var(--primary); }
+        .trend-down { color: var(--accent-red); }
+        .trend-neutral { color: var(--text-muted); }
+
+        .metric-good { color: var(--primary); font-weight: 800; }
+        .metric-low { color: var(--accent-red); font-weight: 800; }
+
+        .failed-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .failed-zero { color: var(--text-muted); }
+        .failed-has { background: var(--accent-red-light); color: var(--accent-red); }
+
+        .delete-custom-btn {
+            background: transparent;
+            border: none;
+            color: var(--accent-red);
+            cursor: pointer;
+            font-size: 13px;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+
+        .delete-custom-btn:hover {
+            background: var(--accent-red-light);
+        }
+
+        /* نافذة إضافة أيجنت جديد */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--primary);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 560px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow-md);
+            direction: rtl;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .close-modal-btn {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .form-field input {
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-base);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .form-field input:focus {
+            border-color: var(--primary);
+        }
+
+        .modal-actions {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .status-footer {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full);
+            padding: 8px 24px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+            white-space: nowrap;
+        }
+
+        .status-dot-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #10b981;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .datetime-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            direction: ltr;
+        }
+
+        .date-badge, .clock-badge {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-subtle);
+            padding: 4px 14px;
+            border-radius: var(--radius-full);
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        @media (max-width: 860px) {
+            .header-content { flex-direction: column; text-align: center; gap: 14px; }
+            .brand { flex-direction: column; }
+            .report-sheet { padding: 18px 14px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .status-footer { width: calc(100% - 24px); flex-direction: column; gap: 6px; padding: 8px 14px; border-radius: 18px; font-size: 11.5px; }
+        }
+    </style>
+</head>
+<body id="pageBody">
+
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <img src="photo.jpg" alt="EFB Logo" class="system-logo" onerror="this.src='photo (3).jpg'">
+            <div class="brand-text">
+                <h1>بنك الطعام المصري | تقارير الكواليتي</h1>
+                <p>متابعة نسب جودة المكالمات (Quality Calls) لكل أيجنت</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="index.html" class="theme-toggle-btn back-home-btn">
+                <i class="fa-solid fa-arrow-right"></i>
+                <span>العودة للرئيسية</span>
+            </a>
+
+            <button class="theme-toggle-btn" id="themeBtn" onclick="toggleAppTheme()">
+                <span id="themeIcon"><i class="fa-solid fa-moon"></i></span>
+                <span id="themeText">الوضع الليلي</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ملخص الإحصائيات -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-icon blue"><i class="fa-solid fa-users"></i></div>
+            <div>
+                <div class="kpi-label">إجمالي الأيجنت</div>
+                <div class="kpi-value" id="kpiTotalAgents">0</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-chart-simple"></i></div>
+            <div>
+                <div class="kpi-label">متوسط الكواليتي</div>
+                <div class="kpi-value" id="kpiAvgQuality">0%</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-award"></i></div>
+            <div>
+                <div class="kpi-label">حاصلين على 100%</div>
+                <div class="kpi-value" id="kpiPerfectCount">0</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div>
+                <div class="kpi-label">إجمالي الـ Failed</div>
+                <div class="kpi-value" id="kpiTotalFailed">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط البحث والفلترة والإضافة -->
+    <div class="toolbar-card">
+        <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="agentSearch" class="search-input" placeholder="ابحث باسم الأيجنت أو الكود (مثل: Ahmad أو #1032s)..." onkeyup="renderQualityTable()">
+        </div>
+
+        <div class="filter-group">
+            <button type="button" class="filter-pill active" onclick="setFilter('all', this)">الكل</button>
+            <button type="button" class="filter-pill" onclick="setFilter('perfect', this)">100% ممتاز</button>
+            <button type="button" class="filter-pill" onclick="setFilter('attention', this)">أقل من 80%</button>
+        </div>
+
+        <button type="button" class="btn-add-agent" onclick="openAddModal()">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>إضافة أيجنت جديد</span>
+        </button>
+    </div>
+
+    <!-- لوحة التقرير المطابقة لتقرير بنك الطعام -->
+    <div class="report-sheet">
+        <div class="report-top-bar">
+            <div class="report-brand">
+                <div class="report-brand-icon"><i class="fa-solid fa-seedling"></i></div>
+                <div>
+                    <div class="report-brand-title">Egyptian Food Bank</div>
+                    <div class="report-brand-sub">Quality Calls Performance Report</div>
+                </div>
+            </div>
+            <div class="supervisor-tag">EFB QUALITY PORTAL</div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="quality-table">
+                <thead>
+                    <tr>
+                        <th>AGENT</th>
+                        <th>CALLS</th>
+                        <th>QUALITY CALLS</th>
+                        <th>EC</th>
+                        <th>BC</th>
+                        <th>COMP</th>
+                        <th>NC</th>
+                        <th>FAILED</th>
+                        <th>COACH</th>
+                        <th>QUOTA</th>
+                    </tr>
+                </thead>
+                <tbody id="qualityTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- نافذة إضافة أيجنت جديد -->
+<div class="modal-overlay" id="addAgentModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-user-plus"></i> إضافة تقييم أيجنت جديد</h3>
+            <button type="button" class="close-modal-btn" onclick="closeAddModal()">&times;</button>
+        </div>
+        <form onsubmit="saveNewAgent(event)">
+            <div class="form-grid">
+                <div class="form-field full">
+                    <label>اسم الأيجنت (Agent Name)</label>
+                    <input type="text" id="inName" required placeholder="مثال: Mohamed Ali">
+                </div>
+                <div class="form-field">
+                    <label>الكود (ID)</label>
+                    <input type="text" id="inId" required placeholder="مثال: #1050s">
+                </div>
+                <div class="form-field">
+                    <label>المشرف / الفريق (اختياري)</label>
+                    <input type="text" id="inSup" placeholder="مثال: MAHA MOHAMED">
+                </div>
+                <div class="form-field">
+                    <label>عدد المكالمات (CALLS)</label>
+                    <input type="number" id="inCalls" required value="2" min="0">
+                </div>
+                <div class="form-field">
+                    <label>نسبة الكواليتي (%)</label>
+                    <input type="number" id="inQuality" required value="100" min="0" max="100">
+                </div>
+                <div class="form-field">
+                    <label>التغير (Trend)</label>
+                    <input type="text" id="inTrend" value="= 0" placeholder="مثال: ▲ +20 أو ▼ -50">
+                </div>
+                <div class="form-field">
+                    <label>EC (%)</label>
+                    <input type="number" id="inEc" required value="100" min="0" max="100">
+                </div>
+                <div class="form-field">
+                    <label>BC (%)</label>
+                    <input type="number" id="inBc" required value="100" min="0" max="100">
+                </div>
+                <div class="form-field">
+                    <label>COMP (%)</label>
+                    <input type="number" id="inComp" required value="100" min="0" max="100">
+                </div>
+                <div class="form-field">
+                    <label>NC (%)</label>
+                    <input type="number" id="inNc" required value="100" min="0" max="100">
+                </div>
+                <div class="form-field">
+                    <label>FAILED</label>
+                    <input type="number" id="inFailed" required value="0" min="0">
+                </div>
+                <div class="form-field">
+                    <label>QUOTA</label>
+                    <input type="text" id="inQuota" required value="2 / 12" placeholder="مثال: 3 / 12">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="filter-pill" onclick="closeAddModal()">إلغاء</button>
+                <button type="submit" class="btn-add-agent"><i class="fa-solid fa-check"></i> حفظ الأيجنت</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="status-footer">
+    <div class="status-dot-wrapper">
+        <span class="status-dot"></span>
+        <span>بوابة بنك الطعام المصري | تقارير الكواليتي</span>
+    </div>
+    <div class="datetime-group">
+        <div id="liveDate" class="date-badge">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span>--</span>
+        </div>
+        <div id="liveClock" class="clock-badge">--:--:-- --</div>
+    </div>
+</footer>
+
+<script>
+    // البيانات الأساسية للأيجنت كما وردت في الصور (يمكنك التعديل أو الإضافة هنا مباشرة)
+    const defaultAgentsData = [
+        { name: "Arwa Ehab Mostafa", id: "#1032s", supervisor: "", calls: 2, quality: 50, trend: "▼ -50", trendType: "down", ec: 100, bc: 50, comp: 100, nc: 100, failed: 1, coach: "", quota: "2 / 12" },
+        { name: "Youssif Ahmed Mohamed Mousa", id: "#1027s", supervisor: "", calls: 3, quality: 67, trend: "▲ +6.7", trendType: "up", ec: 100, bc: 67, comp: 100, nc: 100, failed: 1, coach: "", quota: "4 / 12" },
+        { name: "Eman Mohamed Mamon", id: "#1031s", supervisor: "", calls: 3, quality: 67, trend: "▼ -13.3", trendType: "down", ec: 100, bc: 67, comp: 100, nc: 100, failed: 1, coach: "", quota: "3 / 12" },
+        { name: "Ahmed Hassan Sliem", id: "#1005s", supervisor: "", calls: 2, quality: 100, trend: "= 0", trendType: "neutral", ec: 100, bc: 100, comp: 100, nc: 100, failed: 0, coach: "", quota: "3 / 12" },
+        { name: "Fatma Ashraf Abdellatif", id: "#1006s", supervisor: "", calls: 3, quality: 100, trend: "▲ +20", trendType: "up", ec: 100, bc: 100, comp: 100, nc: 100, failed: 0, coach: "", quota: "4 / 12" },
+        { name: "Ziad Abdelrazek Mohamed Abdelrazek", id: "#1009s", supervisor: "", calls: 2, quality: 100, trend: "= 0", trendType: "neutral", ec: 100, bc: 100, comp: 100, nc: 100, failed: 0, coach: "", quota: "3 / 12" },
+        { name: "Ahmad Gaffar", id: "#2006s", supervisor: "MAHA MOHAMED", calls: 2, quality: 100, trend: "= 0", trendType: "neutral", ec: 100, bc: 100, comp: 100, nc: 100, failed: 0, coach: "", quota: "3 / 12" },
+        { name: "Shrouq Saeed Jamal Saeed", id: "#2047s", supervisor: "MAHA MOHAMED", calls: 2, quality: 100, trend: "= 0", trendType: "neutral", ec: 100, bc: 100, comp: 100, nc: 100, failed: 0, coach: "", quota: "2 / 12" },
+        { name: "Menna Sabri Abdullah Afifi", id: "#2020s", supervisor: "MAHA MOHAMED", calls: 2, quality: 100, trend: "▲ +50", trendType: "up", ec: 100, bc: 100, comp: 100, nc: 100, failed: 0, coach: "", quota: "2 / 12" }
+    ];
+
+    let activeFilter = 'all';
+
+    function getAllAgents() {
+        const customAgents = JSON.parse(localStorage.getItem('efb_custom_quality_agents') || '[]');
+        return [...defaultAgentsData, ...customAgents.map((a, idx) => ({ ...a, isCustom: true, customIdx: idx }))];
+    }
+
+    function setFilter(filterKey, btn) {
+        activeFilter = filterKey;
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderQualityTable();
+    }
+
+    function renderQualityTable() {
+        const allAgents = getAllAgents();
+        const query = document.getElementById('agentSearch').value.toLowerCase().trim();
+        const tbody = document.getElementById('qualityTableBody');
+
+        // تحديث الكروت الإحصائية
+        const total = allAgents.length;
+        const avg = total ? (allAgents.reduce((sum, a) => sum + Number(a.quality), 0) / total).toFixed(1) : 0;
+        const perfect = allAgents.filter(a => Number(a.quality) === 100).length;
+        const totalFailed = allAgents.reduce((sum, a) => sum + Number(a.failed), 0);
+
+        document.getElementById('kpiTotalAgents').textContent = total;
+        document.getElementById('kpiAvgQuality').textContent = `${avg}%`;
+        document.getElementById('kpiPerfectCount').textContent = perfect;
+        document.getElementById('kpiTotalFailed').textContent = totalFailed;
+
+        const filtered = allAgents.filter(agent => {
+            const matchesSearch = !query ||
+                agent.name.toLowerCase().includes(query) ||
+                agent.id.toLowerCase().includes(query) ||
+                (agent.supervisor && agent.supervisor.toLowerCase().includes(query));
+
+            if (!matchesSearch) return false;
+            if (activeFilter === 'perfect') return Number(agent.quality) === 100;
+            if (activeFilter === 'attention') return Number(agent.quality) < 80;
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="10" style="padding: 30px; color: var(--text-muted); font-weight: 700;">لا توجد نتائج مطابقة للبحث</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(agent => {
+            const isGood = Number(agent.quality) >= 80;
+            const barClass = isGood ? 'fill-good' : 'fill-low';
+            const pctClass = isGood ? 'pct-good' : 'pct-low';
+            const trendClass = agent.trendType === 'up' ? 'trend-up' : agent.trendType === 'down' ? 'trend-down' : 'trend-neutral';
+            const bcClass = Number(agent.bc) >= 80 ? 'metric-good' : 'metric-low';
+            const ecClass = Number(agent.ec) >= 80 ? 'metric-good' : 'metric-low';
+            const compClass = Number(agent.comp) >= 80 ? 'metric-good' : 'metric-low';
+            const ncClass = Number(agent.nc) >= 80 ? 'metric-good' : 'metric-low';
+            const failedClass = Number(agent.failed) > 0 ? 'failed-has' : 'failed-zero';
+
+            return `
+                <tr>
+                    <td class="agent-cell">
+                        <div class="agent-name">
+                            ${agent.name}
+                            ${agent.isCustom ? `<button type="button" class="delete-custom-btn" title="حذف" onclick="deleteCustomAgent(${agent.customIdx})"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        </div>
+                        <div class="agent-meta">
+                            <span>${agent.id}</span>
+                            ${agent.supervisor ? `<span class="sup-chip">${agent.supervisor}</span>` : ''}
+                        </div>
+                    </td>
+                    <td>${agent.calls}</td>
+                    <td>
+                        <div class="quality-cell-wrap">
+                            <div class="progress-track">
+                                <div class="progress-fill ${barClass}" style="width: ${agent.quality}%"></div>
+                            </div>
+                            <div class="quality-stat">
+                                <span class="${pctClass}">${agent.quality}%</span>
+                                <span class="trend-text ${trendClass}">${agent.trend}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="${ecClass}">${agent.ec}%</td>
+                    <td class="${bcClass}">${agent.bc}%</td>
+                    <td class="${compClass}">${agent.comp}%</td>
+                    <td class="${ncClass}">${agent.nc}%</td>
+                    <td><span class="failed-badge ${failedClass}">${agent.failed}</span></td>
+                    <td>${agent.coach || '-'}</td>
+                    <td>${agent.quota}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function openAddModal() {
+        document.getElementById('addAgentModal').classList.add('open');
+    }
+
+    function closeAddModal() {
+        document.getElementById('addAgentModal').classList.remove('open');
+    }
+
+    function saveNewAgent(event) {
+        event.preventDefault();
+        const trendVal = document.getElementById('inTrend').value.trim() || '= 0';
+        let trendType = 'neutral';
+        if (trendVal.includes('+') || trendVal.includes('▲')) trendType = 'up';
+        else if (trendVal.includes('-') || trendVal.includes('▼')) trendType = 'down';
+
+        const newAgent = {
+            name: document.getElementById('inName').value.trim(),
+            id: document.getElementById('inId').value.trim(),
+            supervisor: document.getElementById('inSup').value.trim(),
+            calls: Number(document.getElementById('inCalls').value),
+            quality: Number(document.getElementById('inQuality').value),
+            trend: trendVal,
+            trendType: trendType,
+            ec: Number(document.getElementById('inEc').value),
+            bc: Number(document.getElementById('inBc').value),
+            comp: Number(document.getElementById('inComp').value),
+            nc: Number(document.getElementById('inNc').value),
+            failed: Number(document.getElementById('inFailed').value),
+            coach: "",
+            quota: document.getElementById('inQuota').value.trim()
+        };
+
+        const customAgents = JSON.parse(localStorage.getItem('efb_custom_quality_agents') || '[]');
+        customAgents.push(newAgent);
+        localStorage.setItem('efb_custom_quality_agents', JSON.stringify(customAgents));
+
+        event.target.reset();
+        closeAddModal();
+        renderQualityTable();
+    }
+
+    function deleteCustomAgent(idx) {
+        const customAgents = JSON.parse(localStorage.getItem('efb_custom_quality_agents') || '[]');
+        customAgents.splice(idx, 1);
+        localStorage.setItem('efb_custom_quality_agents', JSON.stringify(customAgents));
+        renderQualityTable();
+    }
+
+    function toggleAppTheme() {
+        const body = document.getElementById('pageBody');
+        const icon = document.getElementById('themeIcon');
+        const text = document.getElementById('themeText');
+
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+        if (isDark) {
+            icon.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            text.textContent = 'الوضع النهاري';
+            localStorage.setItem('efb_theme', 'dark');
+        } else {
+            icon.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            text.textContent = 'الوضع الليلي';
+            localStorage.setItem('efb_theme', 'light');
+        }
+    }
+
+    function updateDateTime() {
+        const now = new Date();
+        document.getElementById('liveClock').textContent = now.toLocaleTimeString('en-US', {
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        });
+        const dateString = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('liveDate').innerHTML = `<i class="fa-regular fa-calendar-days"></i> <span>${dateString}</span>`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('efb_theme') === 'dark') {
+            document.getElementById('pageBody').classList.add('dark-mode');
+            document.getElementById('themeIcon').innerHTML = '<i class="fa-solid fa-sun"></i>';
+            document.getElementById('themeText').textContent = 'الوضع النهاري';
+        }
+        renderQualityTable();
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    });
+</script>
+
+</body>
+</html>
