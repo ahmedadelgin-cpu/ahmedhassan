@@ -180,6 +180,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            flex-wrap: wrap;
         }
 
         .theme-toggle-btn {
@@ -795,7 +796,12 @@
         </div>
 
         <div class="header-actions">
-            <a href="    update.html" class="theme-toggle-btn" style="text-decoration: none;" title="عرض آخر التحديثات">
+            <a href="quality.html" class="theme-toggle-btn" style="text-decoration: none;" title="عرض تقارير كواليتي بنك الطعام">
+                <i class="fa-solid fa-chart-line" style="color: var(--primary);"></i>
+                <span>كواليتي بنك الطعام</span>
+            </a>
+
+            <a href="update.html" class="theme-toggle-btn" style="text-decoration: none;" title="عرض آخر التحديثات">
                 <i class="fa-solid fa-bell" style="color: var(--primary);"></i>
                 <span>آخر تحديث</span>
             </a>
@@ -869,7 +875,7 @@
         <div class="search-wrapper">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
             <input type="text" id="searchInput" class="search-input" 
-                   placeholder="🔍 ابحث هنا (مثل: تقيدم طلب، تقديم شكوى، انقطاع الكرتونة، سوء سلوك، تقديم دور رعاية) واضغط Enter..." 
+                   placeholder="🔍 ابحث هنا (مثل: تقيدم طلب، تقديم شكوى، انقطاع الكرتونة، سوء سلوك، تقديم دور رعاية، كواليتي) واضغط Enter..." 
                    onkeyup="handleSearchKey(event)" 
                    autocomplete="off">
             <button id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()">
@@ -891,17 +897,17 @@
         <button class="tab-btn active" onclick="switchDashboardTab('all', this)">
             <i class="fa-solid fa-table-cells-large"></i>
             <span>عرض كل الأقسام</span>
-            <span class="tab-count">14</span>
+            <span class="tab-count">16</span>
         </button>
         <button class="tab-btn" onclick="switchDashboardTab('sec-orders', this)">
             <i class="fa-solid fa-folder-open"></i>
             <span>الطلبات والتسجيل</span>
-            <span class="tab-count">4</span>
+            <span class="tab-count">5</span>
         </button>
         <button class="tab-btn" onclick="switchDashboardTab('sec-operations', this)">
             <i class="fa-solid fa-gears"></i>
             <span>العمليات وإدارة الحالات</span>
-            <span class="tab-count">5</span>
+            <span class="tab-count">6</span>
         </button>
         <button class="tab-btn" onclick="switchDashboardTab('sec-programs', this)">
             <i class="fa-solid fa-cubes-stacked"></i>
@@ -921,7 +927,7 @@
     <div class="section-block" id="sec-orders">
         <div class="section-header">
             <h2><i class="fa-solid fa-folder-open"></i> بنك الطعام المصري - الطلبات</h2>
-            <span class="section-count">4 أقسام</span>
+            <span class="section-count">5 أقسام</span>
         </div>
         <div class="cards-grid">
             <a href="تقديم طلب مستحق.html" class="portal-card" data-keywords="تقديم طلب تقيدم طلب كيف اقدم طلب ازاي اقدم تسجيل طلب فتح طلب استعجال الطلب تقديم مستحق جديد كرتونة شروط التقديم ورق التقديم متابعة الطلب بحث اجتماعي شهري">
@@ -932,14 +938,15 @@
                 </div>
                 <div class="card-arrow"><i class="fa-solid fa-chevron-left"></i></div>
             </a>
-<a href="التقديم على وظيفة.html" class="portal-card color-blue" data-keywords="وظيفة وظائف عمل توظيف تقديم على عمل شغل hr cv سيرة ذاتية ايميل بريد التوظيف الموارد البشرية">
-    <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
-    <div class="card-info">
-        <div class="card-title">التقديم على وظيفة (التوظيف)</div>
-        <div class="card-desc">إرسال السيرة الذاتية (CV) لإدارة الموارد البشرية</div>
-    </div>
-    <div class="card-arrow"><i class="fa-solid fa-chevron-left"></i></div>
-</a>
+
+            <a href="التقديم على وظيفة.html" class="portal-card color-blue" data-keywords="وظيفة وظائف عمل توظيف تقديم على عمل شغل hr cv سيرة ذاتية ايميل بريد التوظيف الموارد البشرية">
+                <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="card-info">
+                    <div class="card-title">التقديم على وظيفة (التوظيف)</div>
+                    <div class="card-desc">إرسال السيرة الذاتية (CV) لإدارة الموارد البشرية</div>
+                </div>
+                <div class="card-arrow"><i class="fa-solid fa-chevron-left"></i></div>
+            </a>
 
             <a href="تقديم الجمعيات والمؤسسات.html" class="portal-card" data-keywords="تقديم جمعيات خيرية تقديم جمعيات تسجيل جمعيات جمعية خيرية مؤسسة اهلية 10 مستندات شروط الجمعيات اعتماد جمعيات">
                 <div class="card-icon"><i class="fa-solid fa-building-ngo"></i></div>
@@ -974,7 +981,7 @@
     <div class="section-block" id="sec-operations">
         <div class="section-header">
             <h2><i class="fa-solid fa-gears"></i> بنك الطعام المصري - العمليات</h2>
-            <span class="section-count">5 أقسام</span>
+            <span class="section-count">6 أقسام</span>
         </div>
         <div class="cards-grid">
             <a href="الحالات الخاصة والتحويل.html" class="portal-card color-purple" data-keywords="علاج كشف طبي عمليات مستشفى دواء بنك الشفاء بنك الكساء ملابس لبس كساء 17014 تحويل قسم مختص">
@@ -1018,6 +1025,15 @@
                 <div class="card-info">
                     <div class="card-title">طلب نقل مساعدة</div>
                     <div class="card-desc">إنهاء التعامل، بعد المسافة، وتغيير البرنامج</div>
+                </div>
+                <div class="card-arrow"><i class="fa-solid fa-chevron-left"></i></div>
+            </a>
+
+            <a href="quality.html" class="portal-card" data-keywords="كواليتي كولتي جودة مكالمات تقييم اجينت ايچنت agent quality calls ec bc comp nc failed quota نسبة">
+                <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+                <div class="card-info">
+                    <div class="card-title">كواليتي بنك الطعام (Quality)</div>
+                    <div class="card-desc">متابعة نسب جودة المكالمات وتقييمات الأيجنت</div>
                 </div>
                 <div class="card-arrow"><i class="fa-solid fa-chevron-left"></i></div>
             </a>
