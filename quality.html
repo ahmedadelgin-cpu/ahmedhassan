@@ -1292,7 +1292,7 @@
 <script>
     const ADMIN_PASSWORD = "0178298806";
     const STORAGE_KEY = "efb_quality_agents_v1";
-    const PERIOD_STORAGE_KEY = "efb_quality_period_v1";
+    const PERIOD_STORAGE_KEY = "efb_quality_period_v2";
 
     let isAdminUnlocked = false;
     let pendingAdminAction = null;
@@ -1637,14 +1637,10 @@
     }
 
     function getDefaultPeriod() {
-        const now = new Date();
-        const yyyy = now.getFullYear();
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const dd = String(now.getDate()).padStart(2, '0');
         return {
             mode: 'range',
-            fromDate: `${yyyy}-${mm}-01`,
-            toDate: `${yyyy}-${mm}-${dd}`,
+            fromDate: '2026-12-01',
+            toDate: '2026-12-10',
             note: ''
         };
     }
