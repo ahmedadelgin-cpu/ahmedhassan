@@ -196,7 +196,7 @@
         }
 
         .container {
-            max-width: 1220px;
+            max-width: 1240px;
             margin: 28px auto 110px;
             padding: 0 24px;
         }
@@ -261,12 +261,12 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
         }
 
         .search-wrap {
             position: relative;
-            flex: 1 1 300px;
+            flex: 1 1 260px;
         }
 
         .search-wrap i {
@@ -320,11 +320,18 @@
             border-color: var(--primary);
         }
 
+        .admin-controls-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .btn-add-agent {
             background: var(--primary);
             color: #ffffff;
             border: none;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: var(--radius-full);
             font-family: inherit;
             font-size: 13.5px;
@@ -339,6 +346,26 @@
         .btn-add-agent:hover {
             background: var(--primary-hover);
             transform: translateY(-2px);
+        }
+
+        .btn-unlock-status {
+            background: var(--accent-orange-light);
+            color: var(--accent-orange);
+            border: 1.5px solid var(--accent-orange);
+            padding: 8px 15px;
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 900;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-unlock-status:hover {
+            background: var(--accent-orange);
+            color: #ffffff;
         }
 
         /* بطاقة تقرير الكواليتي (بتصميم مطابق للصورة) */
@@ -393,10 +420,10 @@
         }
 
         .supervisor-tag {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 900;
             color: var(--primary);
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             background: var(--primary-light);
             padding: 6px 16px;
             border-radius: var(--radius-full);
@@ -411,7 +438,7 @@
         .quality-table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 820px;
+            min-width: 900px;
         }
 
         .quality-table thead th {
@@ -538,31 +565,58 @@
         .failed-zero { color: var(--text-muted); }
         .failed-has { background: var(--accent-red-light); color: var(--accent-red); }
 
-        .delete-custom-btn {
-            background: transparent;
-            border: none;
-            color: var(--accent-red);
+        .row-actions-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .row-action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-base);
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-size: 13px;
-            padding: 4px 6px;
-            border-radius: 6px;
         }
 
-        .delete-custom-btn:hover {
-            background: var(--accent-red-light);
+        .btn-edit-row {
+            color: var(--accent-blue);
         }
 
-        /* نافذة إضافة أيجنت جديد */
+        .btn-edit-row:hover {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        .btn-delete-row {
+            color: var(--accent-red);
+        }
+
+        .btn-delete-row:hover {
+            background: var(--accent-red);
+            color: #ffffff;
+            border-color: var(--accent-red);
+        }
+
+        /* النوافذ المنبثقة (كلمة المرور + إضافة/تعديل أيجنت) */
         .modal-overlay {
             position: fixed;
             inset: 0;
             background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(5px);
             display: none;
             align-items: center;
             justify-content: center;
             z-index: 2000;
             padding: 20px;
+            overflow-y: auto;
         }
 
         .modal-overlay.open {
@@ -574,10 +628,15 @@
             border: 1.5px solid var(--primary);
             border-radius: var(--radius-lg);
             width: 100%;
-            max-width: 560px;
+            max-width: 580px;
             padding: 24px 26px;
             box-shadow: var(--shadow-md);
             direction: rtl;
+            margin: auto;
+        }
+
+        .modal-card.pass-modal-card {
+            max-width: 420px;
         }
 
         .modal-header {
@@ -594,14 +653,66 @@
             font-size: 18px;
             font-weight: 900;
             color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .close-modal-btn {
             background: transparent;
             border: none;
-            font-size: 20px;
+            font-size: 22px;
             color: var(--text-muted);
             cursor: pointer;
+        }
+
+        .pass-input-wrap {
+            position: relative;
+            margin-top: 8px;
+        }
+
+        .pass-input-wrap input {
+            width: 100%;
+            padding: 11px 14px 11px 44px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-base);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            outline: none;
+        }
+
+        .pass-input-wrap input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .toggle-pass-btn {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 15px;
+            padding: 4px;
+        }
+
+        .pass-error-msg {
+            display: none;
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--accent-red-light);
+            color: var(--accent-red);
+            font-size: 13px;
+            font-weight: 800;
+            align-items: center;
+            gap: 7px;
         }
 
         .form-grid {
@@ -789,10 +900,17 @@
             <button type="button" class="filter-pill" onclick="setFilter('attention', this)">أقل من 80%</button>
         </div>
 
-        <button type="button" class="btn-add-agent" onclick="openAddModal()">
-            <i class="fa-solid fa-user-plus"></i>
-            <span>إضافة أيجنت جديد</span>
-        </button>
+        <div class="admin-controls-group">
+            <button type="button" id="unlockStatusBtn" class="btn-unlock-status" onclick="lockAdminSession()" title="إعادة القفل">
+                <i class="fa-solid fa-lock-open"></i>
+                <span>التعديل مفعل (اضغط للقفل)</span>
+            </button>
+
+            <button type="button" class="btn-add-agent" onclick="requestAdminAction('add')">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>إضافة أيجنت جديد</span>
+            </button>
+        </div>
     </div>
 
     <!-- لوحة التقرير المطابقة لتقرير بنك الطعام -->
@@ -822,6 +940,7 @@
                         <th>FAILED</th>
                         <th>COACH</th>
                         <th>QUOTA</th>
+                        <th>ACTIONS</th>
                     </tr>
                 </thead>
                 <tbody id="qualityTableBody"></tbody>
@@ -831,17 +950,47 @@
 
 </div>
 
-<!-- نافذة إضافة أيجنت جديد -->
-<div class="modal-overlay" id="addAgentModal">
+<!-- نافذة التحقق من كلمة المرور -->
+<div class="modal-overlay" id="passwordModal">
+    <div class="modal-card pass-modal-card">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-shield-halved"></i> التحقق من الصلاحية</h3>
+            <button type="button" class="close-modal-btn" onclick="closePasswordModal()">&times;</button>
+        </div>
+        <form onsubmit="verifyAdminPassword(event)">
+            <p style="margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--text-muted);" id="passwordActionDesc">
+                يرجى إدخال كلمة المرور للمتابعة:
+            </p>
+            <div class="pass-input-wrap">
+                <input type="password" id="adminPasswordInput" required placeholder="أدخل كلمة المرور..." autocomplete="off">
+                <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" title="إظهار / إخفاء كلمة المرور">
+                    <i class="fa-solid fa-eye" id="passEyeIcon"></i>
+                </button>
+            </div>
+            <div id="passwordError" class="pass-error-msg">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span>كلمة المرور غير صحيحة، حاول مرة أخرى.</span>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="filter-pill" onclick="closePasswordModal()">إلغاء</button>
+                <button type="submit" class="btn-add-agent"><i class="fa-solid fa-unlock-keyhole"></i> تأكيد</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- نافذة إضافة أو تعديل بيانات الأيجنت -->
+<div class="modal-overlay" id="agentFormModal">
     <div class="modal-card">
         <div class="modal-header">
-            <h3><i class="fa-solid fa-user-plus"></i> إضافة تقييم أيجنت جديد</h3>
-            <button type="button" class="close-modal-btn" onclick="closeAddModal()">&times;</button>
+            <h3 id="agentModalTitle"><i class="fa-solid fa-user-plus"></i> إضافة تقييم أيجنت جديد</h3>
+            <button type="button" class="close-modal-btn" onclick="closeAgentModal()">&times;</button>
         </div>
-        <form onsubmit="saveNewAgent(event)">
+        <form onsubmit="saveAgentForm(event)">
+            <input type="hidden" id="editIndex" value="-1">
             <div class="form-grid">
                 <div class="form-field full">
-                    <label>اسم الأيجنت (Agent Name)</label>
+                    <label>اسم الأيجنت (AGENT)</label>
                     <input type="text" id="inName" required placeholder="مثال: Mohamed Ali">
                 </div>
                 <div class="form-field">
@@ -849,7 +998,7 @@
                     <input type="text" id="inId" required placeholder="مثال: #1050s">
                 </div>
                 <div class="form-field">
-                    <label>المشرف / الفريق (اختياري)</label>
+                    <label>المشرف / الفريق (Supervisor)</label>
                     <input type="text" id="inSup" placeholder="مثال: MAHA MOHAMED">
                 </div>
                 <div class="form-field">
@@ -858,7 +1007,7 @@
                 </div>
                 <div class="form-field">
                     <label>نسبة الكواليتي (%)</label>
-                    <input type="number" id="inQuality" required value="100" min="0" max="100">
+                    <input type="number" id="inQuality" required value="100" min="0" max="100" step="any">
                 </div>
                 <div class="form-field">
                     <label>التغير (Trend)</label>
@@ -866,23 +1015,27 @@
                 </div>
                 <div class="form-field">
                     <label>EC (%)</label>
-                    <input type="number" id="inEc" required value="100" min="0" max="100">
+                    <input type="number" id="inEc" required value="100" min="0" max="100" step="any">
                 </div>
                 <div class="form-field">
                     <label>BC (%)</label>
-                    <input type="number" id="inBc" required value="100" min="0" max="100">
+                    <input type="number" id="inBc" required value="100" min="0" max="100" step="any">
                 </div>
                 <div class="form-field">
                     <label>COMP (%)</label>
-                    <input type="number" id="inComp" required value="100" min="0" max="100">
+                    <input type="number" id="inComp" required value="100" min="0" max="100" step="any">
                 </div>
                 <div class="form-field">
                     <label>NC (%)</label>
-                    <input type="number" id="inNc" required value="100" min="0" max="100">
+                    <input type="number" id="inNc" required value="100" min="0" max="100" step="any">
                 </div>
                 <div class="form-field">
                     <label>FAILED</label>
                     <input type="number" id="inFailed" required value="0" min="0">
+                </div>
+                <div class="form-field">
+                    <label>COACH</label>
+                    <input type="text" id="inCoach" placeholder="اتركه فارغاً إذا لا يوجد">
                 </div>
                 <div class="form-field">
                     <label>QUOTA</label>
@@ -890,8 +1043,10 @@
                 </div>
             </div>
             <div class="modal-actions">
-                <button type="button" class="filter-pill" onclick="closeAddModal()">إلغاء</button>
-                <button type="submit" class="btn-add-agent"><i class="fa-solid fa-check"></i> حفظ الأيجنت</button>
+                <button type="button" class="filter-pill" onclick="closeAgentModal()">إلغاء</button>
+                <button type="submit" class="btn-add-agent" id="saveAgentBtn">
+                    <i class="fa-solid fa-check"></i> <span>حفظ البيانات</span>
+                </button>
             </div>
         </form>
     </div>
@@ -912,7 +1067,14 @@
 </footer>
 
 <script>
-    // البيانات الأساسية للأيجنت كما وردت في الصور (يمكنك التعديل أو الإضافة هنا مباشرة)
+    const ADMIN_PASSWORD = "0178298806";
+    const STORAGE_KEY = "efb_quality_agents_v1";
+
+    let isAdminUnlocked = false;
+    let pendingAdminAction = null;
+    let activeFilter = 'all';
+
+    // البيانات الافتراضية للأيجنت كما وردت في الصور
     const defaultAgentsData = [
         { name: "Arwa Ehab Mostafa", id: "#1032s", supervisor: "", calls: 2, quality: 50, trend: "▼ -50", trendType: "down", ec: 100, bc: 50, comp: 100, nc: 100, failed: 1, coach: "", quota: "2 / 12" },
         { name: "Youssif Ahmed Mohamed Mousa", id: "#1027s", supervisor: "", calls: 3, quality: 67, trend: "▲ +6.7", trendType: "up", ec: 100, bc: 67, comp: 100, nc: 100, failed: 1, coach: "", quota: "4 / 12" },
@@ -925,26 +1087,34 @@
         { name: "Menna Sabri Abdullah Afifi", id: "#2020s", supervisor: "MAHA MOHAMED", calls: 2, quality: 100, trend: "▲ +50", trendType: "up", ec: 100, bc: 100, comp: 100, nc: 100, failed: 0, coach: "", quota: "2 / 12" }
     ];
 
-    let activeFilter = 'all';
+    function getStoredAgents() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            return JSON.parse(saved);
+        }
+        // دمج أي بيانات مضافة مسبقاً إن وجدت عند أول تشغيل
+        const legacyCustom = JSON.parse(localStorage.getItem('efb_custom_quality_agents') || '[]');
+        const initialList = [...defaultAgentsData, ...legacyCustom];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(initialList));
+        return initialList;
+    }
 
-    function getAllAgents() {
-        const customAgents = JSON.parse(localStorage.getItem('efb_custom_quality_agents') || '[]');
-        return [...defaultAgentsData, ...customAgents.map((a, idx) => ({ ...a, isCustom: true, customIdx: idx }))];
+    function saveStoredAgents(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     }
 
     function setFilter(filterKey, btn) {
         activeFilter = filterKey;
-        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-group .filter-pill').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
         renderQualityTable();
     }
 
     function renderQualityTable() {
-        const allAgents = getAllAgents();
+        const allAgents = getStoredAgents();
         const query = document.getElementById('agentSearch').value.toLowerCase().trim();
         const tbody = document.getElementById('qualityTableBody');
 
-        // تحديث الكروت الإحصائية
         const total = allAgents.length;
         const avg = total ? (allAgents.reduce((sum, a) => sum + Number(a.quality), 0) / total).toFixed(1) : 0;
         const perfect = allAgents.filter(a => Number(a.quality) === 100).length;
@@ -955,7 +1125,9 @@
         document.getElementById('kpiPerfectCount').textContent = perfect;
         document.getElementById('kpiTotalFailed').textContent = totalFailed;
 
-        const filtered = allAgents.filter(agent => {
+        const indexedAgents = allAgents.map((agent, idx) => ({ ...agent, realIndex: idx }));
+
+        const filtered = indexedAgents.filter(agent => {
             const matchesSearch = !query ||
                 agent.name.toLowerCase().includes(query) ||
                 agent.id.toLowerCase().includes(query) ||
@@ -968,7 +1140,7 @@
         });
 
         if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="10" style="padding: 30px; color: var(--text-muted); font-weight: 700;">لا توجد نتائج مطابقة للبحث</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="11" style="padding: 30px; color: var(--text-muted); font-weight: 700;">لا توجد نتائج مطابقة للبحث</td></tr>`;
             return;
         }
 
@@ -986,10 +1158,7 @@
             return `
                 <tr>
                     <td class="agent-cell">
-                        <div class="agent-name">
-                            ${agent.name}
-                            ${agent.isCustom ? `<button type="button" class="delete-custom-btn" title="حذف" onclick="deleteCustomAgent(${agent.customIdx})"><i class="fa-solid fa-trash"></i></button>` : ''}
-                        </div>
+                        <div class="agent-name">${agent.name}</div>
                         <div class="agent-meta">
                             <span>${agent.id}</span>
                             ${agent.supervisor ? `<span class="sup-chip">${agent.supervisor}</span>` : ''}
@@ -999,7 +1168,7 @@
                     <td>
                         <div class="quality-cell-wrap">
                             <div class="progress-track">
-                                <div class="progress-fill ${barClass}" style="width: ${agent.quality}%"></div>
+                                <div class="progress-fill ${barClass}" style="width: ${Math.min(100, Math.max(0, Number(agent.quality)))}%"></div>
                             </div>
                             <div class="quality-stat">
                                 <span class="${pctClass}">${agent.quality}%</span>
@@ -1014,27 +1183,163 @@
                     <td><span class="failed-badge ${failedClass}">${agent.failed}</span></td>
                     <td>${agent.coach || '-'}</td>
                     <td>${agent.quota}</td>
+                    <td>
+                        <div class="row-actions-wrap">
+                            <button type="button" class="row-action-btn btn-edit-row" title="تعديل بيانات الأيجنت" onclick="requestAdminAction('edit', ${agent.realIndex})">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button type="button" class="row-action-btn btn-delete-row" title="حذف الأيجنت" onclick="requestAdminAction('delete', ${agent.realIndex})">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
                 </tr>
             `;
         }).join('');
     }
 
-    function openAddModal() {
-        document.getElementById('addAgentModal').classList.add('open');
+    // التحقق من كلمة المرور للإضافة والتعديل والحذف
+    function requestAdminAction(type, idx = null) {
+        if (isAdminUnlocked) {
+            executeAdminAction(type, idx);
+            return;
+        }
+
+        pendingAdminAction = { type, idx };
+        const desc = document.getElementById('passwordActionDesc');
+        if (type === 'edit') {
+            desc.textContent = 'يرجى إدخال كلمة المرور لتعديل بيانات الأيجنت:';
+        } else if (type === 'delete') {
+            desc.textContent = 'يرجى إدخال كلمة المرور لتأكيد حذف الأيجنت:';
+        } else {
+            desc.textContent = 'يرجى إدخال كلمة المرور لإضافة أيجنت جديد:';
+        }
+
+        const input = document.getElementById('adminPasswordInput');
+        input.value = '';
+        input.type = 'password';
+        document.getElementById('passEyeIcon').className = 'fa-solid fa-eye';
+        document.getElementById('passwordError').style.display = 'none';
+        document.getElementById('passwordModal').classList.add('open');
+        setTimeout(() => input.focus(), 50);
     }
 
-    function closeAddModal() {
-        document.getElementById('addAgentModal').classList.remove('open');
+    function closePasswordModal() {
+        document.getElementById('passwordModal').classList.remove('open');
+        pendingAdminAction = null;
     }
 
-    function saveNewAgent(event) {
+    function togglePasswordVisibility() {
+        const input = document.getElementById('adminPasswordInput');
+        const eye = document.getElementById('passEyeIcon');
+        if (input.type === 'password') {
+            input.type = 'text';
+            eye.className = 'fa-solid fa-eye-slash';
+        } else {
+            input.type = 'password';
+            eye.className = 'fa-solid fa-eye';
+        }
+    }
+
+    function verifyAdminPassword(event) {
         event.preventDefault();
+        const entered = document.getElementById('adminPasswordInput').value.trim();
+        const errBox = document.getElementById('passwordError');
+
+        if (entered !== ADMIN_PASSWORD) {
+            errBox.style.display = 'flex';
+            document.getElementById('adminPasswordInput').focus();
+            document.getElementById('adminPasswordInput').select();
+            return;
+        }
+
+        isAdminUnlocked = true;
+        document.getElementById('unlockStatusBtn').style.display = 'inline-flex';
+
+        const action = pendingAdminAction;
+        closePasswordModal();
+
+        if (action) {
+            executeAdminAction(action.type, action.idx);
+        }
+    }
+
+    function lockAdminSession() {
+        isAdminUnlocked = false;
+        document.getElementById('unlockStatusBtn').style.display = 'none';
+    }
+
+    function executeAdminAction(type, idx) {
+        if (type === 'add') {
+            openAddModal();
+        } else if (type === 'edit' && idx !== null) {
+            openEditModal(idx);
+        } else if (type === 'delete' && idx !== null) {
+            deleteAgentConfirmed(idx);
+        }
+    }
+
+    function openAddModal() {
+        document.getElementById('editIndex').value = '-1';
+        document.getElementById('agentModalTitle').innerHTML = '<i class="fa-solid fa-user-plus"></i> إضافة تقييم أيجنت جديد';
+        document.getElementById('saveAgentBtn').innerHTML = '<i class="fa-solid fa-check"></i> <span>حفظ الأيجنت</span>';
+
+        document.getElementById('inName').value = '';
+        document.getElementById('inId').value = '';
+        document.getElementById('inSup').value = '';
+        document.getElementById('inCalls').value = 2;
+        document.getElementById('inQuality').value = 100;
+        document.getElementById('inTrend').value = '= 0';
+        document.getElementById('inEc').value = 100;
+        document.getElementById('inBc').value = 100;
+        document.getElementById('inComp').value = 100;
+        document.getElementById('inNc').value = 100;
+        document.getElementById('inFailed').value = 0;
+        document.getElementById('inCoach').value = '';
+        document.getElementById('inQuota').value = '2 / 12';
+
+        document.getElementById('agentFormModal').classList.add('open');
+    }
+
+    function openEditModal(idx) {
+        const agents = getStoredAgents();
+        const agent = agents[idx];
+        if (!agent) return;
+
+        document.getElementById('editIndex').value = idx;
+        document.getElementById('agentModalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> تعديل بيانات الأيجنت';
+        document.getElementById('saveAgentBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> <span>حفظ التعديلات</span>';
+
+        document.getElementById('inName').value = agent.name || '';
+        document.getElementById('inId').value = agent.id || '';
+        document.getElementById('inSup').value = agent.supervisor || '';
+        document.getElementById('inCalls').value = agent.calls ?? 0;
+        document.getElementById('inQuality').value = agent.quality ?? 0;
+        document.getElementById('inTrend').value = agent.trend || '= 0';
+        document.getElementById('inEc').value = agent.ec ?? 0;
+        document.getElementById('inBc').value = agent.bc ?? 0;
+        document.getElementById('inComp').value = agent.comp ?? 0;
+        document.getElementById('inNc').value = agent.nc ?? 0;
+        document.getElementById('inFailed').value = agent.failed ?? 0;
+        document.getElementById('inCoach').value = agent.coach || '';
+        document.getElementById('inQuota').value = agent.quota || '';
+
+        document.getElementById('agentFormModal').classList.add('open');
+    }
+
+    function closeAgentModal() {
+        document.getElementById('agentFormModal').classList.remove('open');
+    }
+
+    function saveAgentForm(event) {
+        event.preventDefault();
+        const idx = Number(document.getElementById('editIndex').value);
         const trendVal = document.getElementById('inTrend').value.trim() || '= 0';
         let trendType = 'neutral';
         if (trendVal.includes('+') || trendVal.includes('▲')) trendType = 'up';
         else if (trendVal.includes('-') || trendVal.includes('▼')) trendType = 'down';
 
-        const newAgent = {
+        const agentObj = {
             name: document.getElementById('inName').value.trim(),
             id: document.getElementById('inId').value.trim(),
             supervisor: document.getElementById('inSup').value.trim(),
@@ -1047,24 +1352,32 @@
             comp: Number(document.getElementById('inComp').value),
             nc: Number(document.getElementById('inNc').value),
             failed: Number(document.getElementById('inFailed').value),
-            coach: "",
+            coach: document.getElementById('inCoach').value.trim(),
             quota: document.getElementById('inQuota').value.trim()
         };
 
-        const customAgents = JSON.parse(localStorage.getItem('efb_custom_quality_agents') || '[]');
-        customAgents.push(newAgent);
-        localStorage.setItem('efb_custom_quality_agents', JSON.stringify(customAgents));
+        const agents = getStoredAgents();
+        if (idx >= 0 && idx < agents.length) {
+            agents[idx] = agentObj;
+        } else {
+            agents.push(agentObj);
+        }
 
-        event.target.reset();
-        closeAddModal();
+        saveStoredAgents(agents);
+        closeAgentModal();
         renderQualityTable();
     }
 
-    function deleteCustomAgent(idx) {
-        const customAgents = JSON.parse(localStorage.getItem('efb_custom_quality_agents') || '[]');
-        customAgents.splice(idx, 1);
-        localStorage.setItem('efb_custom_quality_agents', JSON.stringify(customAgents));
-        renderQualityTable();
+    function deleteAgentConfirmed(idx) {
+        const agents = getStoredAgents();
+        const target = agents[idx];
+        if (!target) return;
+
+        if (confirm(`هل أنت متأكد من حذف بيانات الأيجنت: ${target.name}؟`)) {
+            agents.splice(idx, 1);
+            saveStoredAgents(agents);
+            renderQualityTable();
+        }
     }
 
     function toggleAppTheme() {
