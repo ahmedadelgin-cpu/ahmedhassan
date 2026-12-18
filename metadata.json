@@ -1,5 +1,8 @@
 {
   "name": "بوابة بنك الطعام المصري | خدمات ودعم المستحقين",
   "description": "بوابة الدعم الموحدة وإدارة طلبات المستحقين والعمليات لبنك الطعام المصري",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
