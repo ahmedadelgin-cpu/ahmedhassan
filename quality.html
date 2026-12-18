@@ -201,6 +201,132 @@
             padding: 0 24px;
         }
 
+        /* بانر تاريخ وفترة نسبة الكواليتي */
+        .period-banner {
+            background: var(--bg-card);
+            border: 1.5px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 16px 22px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .period-info-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .period-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .period-label-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .period-dates-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .period-date-pill {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(4, 120, 87, 0.25);
+            padding: 4px 13px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .period-note-chip {
+            background: var(--bg-base);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .period-arrow {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .btn-edit-period {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 9px 18px;
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-edit-period:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .period-mode-switch {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .period-mode-btn {
+            background: var(--bg-base);
+            color: var(--text-muted);
+            border: 1.5px solid var(--border-subtle);
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .period-mode-btn.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
         /* ملخص الإحصائيات */
         .kpi-grid {
             display: grid;
@@ -417,6 +543,31 @@
             font-size: 13px;
             color: var(--text-muted);
             font-weight: 700;
+        }
+
+        .report-tags-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .report-period-tag {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            background: var(--bg-base);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-subtle);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            direction: rtl;
+        }
+
+        .report-period-tag i {
+            color: var(--primary);
         }
 
         .supervisor-tag {
@@ -855,6 +1006,23 @@
 
 <div class="container">
 
+    <!-- بانر تاريخ / فترة نسبة الكواليتي -->
+    <div class="period-banner">
+        <div class="period-info-group">
+            <div class="period-icon-box">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <div>
+                <div class="period-label-title">تاريخ نسبة الكواليتي وفترة التقييم</div>
+                <div class="period-dates-row" id="periodDisplayRow"></div>
+            </div>
+        </div>
+        <button type="button" class="btn-edit-period" onclick="requestAdminAction('editPeriod')">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>تعديل التاريخ / الفترة</span>
+        </button>
+    </div>
+
     <!-- ملخص الإحصائيات -->
     <div class="kpi-grid">
         <div class="kpi-card">
@@ -923,7 +1091,13 @@
                     <div class="report-brand-sub">Quality Calls Performance Report</div>
                 </div>
             </div>
-            <div class="supervisor-tag">EFB QUALITY PORTAL</div>
+            <div class="report-tags-wrap">
+                <div class="report-period-tag" id="reportPeriodTag">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>--</span>
+                </div>
+                <div class="supervisor-tag">EFB QUALITY PORTAL</div>
+            </div>
         </div>
 
         <div class="table-responsive">
@@ -1052,6 +1226,55 @@
     </div>
 </div>
 
+<!-- نافذة تعديل تاريخ أو فترة الكواليتي -->
+<div class="modal-overlay" id="periodModal">
+    <div class="modal-card pass-modal-card" style="max-width: 480px;">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-calendar-days"></i> تحديد تاريخ / فترة النسبة</h3>
+            <button type="button" class="close-modal-btn" onclick="closePeriodModal()">&times;</button>
+        </div>
+        <form onsubmit="savePeriodSettings(event)">
+            <div class="period-mode-switch">
+                <button type="button" class="period-mode-btn active" id="modeRangeBtn" onclick="setPeriodModalMode('range')">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span>من يوم إلى يوم</span>
+                </button>
+                <button type="button" class="period-mode-btn" id="modeSingleBtn" onclick="setPeriodModalMode('single')">
+                    <i class="fa-solid fa-calendar-day"></i>
+                    <span>تاريخ يوم واحد</span>
+                </button>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-field" id="fromDateField">
+                    <label id="fromDateLabel">من تاريخ</label>
+                    <input type="date" id="inPeriodFrom" required>
+                </div>
+                <div class="form-field" id="toDateField">
+                    <label>إلى تاريخ</label>
+                    <input type="date" id="inPeriodTo" required>
+                </div>
+                <div class="form-field full">
+                    <label>وصف الفترة (اختياري)</label>
+                    <input type="text" id="inPeriodNote" placeholder="مثال: تقييم الأسبوع الأول أو شهر ديسمبر">
+                </div>
+            </div>
+
+            <div id="periodErrorMsg" class="pass-error-msg">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span>تاريخ البداية يجب أن يكون قبل أو يساوي تاريخ النهاية.</span>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="filter-pill" onclick="closePeriodModal()">إلغاء</button>
+                <button type="submit" class="btn-add-agent">
+                    <i class="fa-solid fa-check"></i> <span>حفظ التاريخ</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <footer class="status-footer">
     <div class="status-dot-wrapper">
         <span class="status-dot"></span>
@@ -1069,10 +1292,12 @@
 <script>
     const ADMIN_PASSWORD = "0178298806";
     const STORAGE_KEY = "efb_quality_agents_v1";
+    const PERIOD_STORAGE_KEY = "efb_quality_period_v1";
 
     let isAdminUnlocked = false;
     let pendingAdminAction = null;
     let activeFilter = 'all';
+    let modalPeriodMode = 'range';
 
     // البيانات الافتراضية للأيجنت كما وردت في الصور
     const defaultAgentsData = [
@@ -1211,6 +1436,8 @@
             desc.textContent = 'يرجى إدخال كلمة المرور لتعديل بيانات الأيجنت:';
         } else if (type === 'delete') {
             desc.textContent = 'يرجى إدخال كلمة المرور لتأكيد حذف الأيجنت:';
+        } else if (type === 'editPeriod') {
+            desc.textContent = 'يرجى إدخال كلمة المرور لتعديل تاريخ / فترة النسبة:';
         } else {
             desc.textContent = 'يرجى إدخال كلمة المرور لإضافة أيجنت جديد:';
         }
@@ -1276,6 +1503,8 @@
             openEditModal(idx);
         } else if (type === 'delete' && idx !== null) {
             deleteAgentConfirmed(idx);
+        } else if (type === 'editPeriod') {
+            openPeriodModal();
         }
     }
 
@@ -1407,12 +1636,168 @@
         document.getElementById('liveDate').innerHTML = `<i class="fa-regular fa-calendar-days"></i> <span>${dateString}</span>`;
     }
 
+    function getDefaultPeriod() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        return {
+            mode: 'range',
+            fromDate: `${yyyy}-${mm}-01`,
+            toDate: `${yyyy}-${mm}-${dd}`,
+            note: ''
+        };
+    }
+
+    function getStoredPeriod() {
+        const saved = localStorage.getItem(PERIOD_STORAGE_KEY);
+        if (saved) {
+            try {
+                return JSON.parse(saved);
+            } catch {
+                return getDefaultPeriod();
+            }
+        }
+        const def = getDefaultPeriod();
+        localStorage.setItem(PERIOD_STORAGE_KEY, JSON.stringify(def));
+        return def;
+    }
+
+    function formatArabicDate(isoDate) {
+        if (!isoDate) return '--';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dateObj.toLocaleDateString('ar-EG', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    }
+
+    function formatNumericDate(isoDate) {
+        if (!isoDate) return '--';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function renderQualityPeriod() {
+        const period = getStoredPeriod();
+        const displayRow = document.getElementById('periodDisplayRow');
+        const reportTag = document.getElementById('reportPeriodTag');
+
+        if (period.mode === 'single') {
+            const formatted = formatArabicDate(period.fromDate);
+            const numeric = formatNumericDate(period.fromDate);
+            displayRow.innerHTML = `
+                <span class="period-date-pill">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>بتاريخ: ${formatted} (${numeric})</span>
+                </span>
+                ${period.note ? `<span class="period-note-chip">${escapeHtml(period.note)}</span>` : ''}
+            `;
+            reportTag.innerHTML = `<i class="fa-regular fa-calendar"></i> <span>تاريخ التقييم: ${numeric}</span>`;
+        } else {
+            const fromAr = formatArabicDate(period.fromDate);
+            const toAr = formatArabicDate(period.toDate);
+            const fromNum = formatNumericDate(period.fromDate);
+            const toNum = formatNumericDate(period.toDate);
+            displayRow.innerHTML = `
+                <span class="period-date-pill">
+                    <span>من يوم: ${fromAr} (${fromNum})</span>
+                </span>
+                <span class="period-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+                <span class="period-date-pill">
+                    <span>إلى يوم: ${toAr} (${toNum})</span>
+                </span>
+                ${period.note ? `<span class="period-note-chip">${escapeHtml(period.note)}</span>` : ''}
+            `;
+            reportTag.innerHTML = `<i class="fa-regular fa-calendar"></i> <span>من ${fromNum} إلى ${toNum}</span>`;
+        }
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function setPeriodModalMode(mode) {
+        modalPeriodMode = mode;
+        const rangeBtn = document.getElementById('modeRangeBtn');
+        const singleBtn = document.getElementById('modeSingleBtn');
+        const fromField = document.getElementById('fromDateField');
+        const toField = document.getElementById('toDateField');
+        const toInput = document.getElementById('inPeriodTo');
+        const fromLabel = document.getElementById('fromDateLabel');
+
+        if (mode === 'single') {
+            singleBtn.classList.add('active');
+            rangeBtn.classList.remove('active');
+            toField.style.display = 'none';
+            toInput.required = false;
+            fromField.classList.add('full');
+            fromLabel.textContent = 'تاريخ التقييم';
+        } else {
+            rangeBtn.classList.add('active');
+            singleBtn.classList.remove('active');
+            toField.style.display = 'flex';
+            toInput.required = true;
+            fromField.classList.remove('full');
+            fromLabel.textContent = 'من تاريخ';
+        }
+        document.getElementById('periodErrorMsg').style.display = 'none';
+    }
+
+    function openPeriodModal() {
+        const period = getStoredPeriod();
+        setPeriodModalMode(period.mode === 'single' ? 'single' : 'range');
+        document.getElementById('inPeriodFrom').value = period.fromDate || '';
+        document.getElementById('inPeriodTo').value = period.toDate || period.fromDate || '';
+        document.getElementById('inPeriodNote').value = period.note || '';
+        document.getElementById('periodErrorMsg').style.display = 'none';
+        document.getElementById('periodModal').classList.add('open');
+    }
+
+    function closePeriodModal() {
+        document.getElementById('periodModal').classList.remove('open');
+    }
+
+    function savePeriodSettings(event) {
+        event.preventDefault();
+        const fromDate = document.getElementById('inPeriodFrom').value;
+        const toDate = modalPeriodMode === 'single' ? fromDate : document.getElementById('inPeriodTo').value;
+        const note = document.getElementById('inPeriodNote').value.trim();
+        const errBox = document.getElementById('periodErrorMsg');
+
+        if (modalPeriodMode === 'range' && fromDate > toDate) {
+            errBox.style.display = 'flex';
+            return;
+        }
+
+        const updated = {
+            mode: modalPeriodMode,
+            fromDate,
+            toDate,
+            note
+        };
+        localStorage.setItem(PERIOD_STORAGE_KEY, JSON.stringify(updated));
+        closePeriodModal();
+        renderQualityPeriod();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
         if (localStorage.getItem('efb_theme') === 'dark') {
             document.getElementById('pageBody').classList.add('dark-mode');
             document.getElementById('themeIcon').innerHTML = '<i class="fa-solid fa-sun"></i>';
             document.getElementById('themeText').textContent = 'الوضع النهاري';
         }
+        renderQualityPeriod();
         renderQualityTable();
         updateDateTime();
         setInterval(updateDateTime, 1000);
